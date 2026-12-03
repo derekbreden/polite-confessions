@@ -47,8 +47,7 @@
 
       <nav class="site-nav" aria-label="Primary">
         <a href="#read">Read Online</a>
-        <a href="#specimens">The 10 Specimens</a>
-        <a href="#origin">The Hook Museum</a>
+        <a href="#origin">Origin</a>
         <a class="nav-cta" href="#download">Download PDF</a>
       </nav>
     </div>
@@ -92,20 +91,17 @@
           <button type="button" class="book-object" data-open-book="4" aria-label="Open Polite Confessions at Specimen 01">
             <span class="book-spine" aria-hidden="true"></span>
             <img src="assets/book/spreads/s00.webp" alt="Front cover of Polite Confessions showing a gigantic riveted bank vault door right beside an open patched wooden screen door and a stray dog." width="1040" height="1040">
-            <span class="book-open-pill" aria-hidden="true">Open book &rarr;</span>
           </button>
+          <p class="book-hint">Click cover to open book &rarr;</p>
         </div>
       </div>
     </section>
 
     <!-- Interactive Coffee-Table Book Reader -->
     <section id="read" class="reader-section" aria-label="Interactive Book Reader">
-      <div class="container reader-shell" id="readerShell">
+      <div class="reader-container reader-shell" id="readerShell">
         <div class="reader-topbar">
-          <div>
-            <span class="reader-kicker">INTERACTIVE COFFEE-TABLE READER</span>
-            <h2 class="reader-heading" id="readerLabel">Front Cover</h2>
-          </div>
+          <h2 class="reader-heading" id="readerLabel">Front Cover</h2>
 
           <div class="reader-tools">
             <div class="mode-switch" role="group" aria-label="Page layout mode">
@@ -114,18 +110,18 @@
             </div>
 
             <button type="button" class="tool-btn" id="btnThumbs" aria-expanded="false" aria-controls="thumbDrawer">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
               <span>All Spreads</span>
             </button>
 
             <button type="button" class="tool-btn" id="btnFullscreen" aria-label="Toggle fullscreen reading mode">
-              <svg class="icon-expand" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
-              <svg class="icon-compress" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="14" y1="10" x2="21" y2="3"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+              <svg class="icon-expand" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+              <svg class="icon-compress" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="14" y1="10" x2="21" y2="3"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
               <span>Fullscreen</span>
             </button>
 
             <a class="tool-btn tool-btn-accent" href="downloads/Polite_Confessions_Reader_Spreads.pdf" download title="Download Reader Spreads PDF">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
               <span>PDF</span>
             </a>
           </div>
@@ -133,7 +129,7 @@
 
         <div class="reader-stage" id="readerStage" tabindex="0" aria-label="Book viewer. Use left and right arrow keys or click the sides to turn pages.">
           <button type="button" class="stage-nav stage-prev" id="btnPrev" aria-label="Previous spread">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
           </button>
 
           <figure class="book-frame is-square" id="bookFrame">
@@ -144,7 +140,7 @@
           </figure>
 
           <button type="button" class="stage-nav stage-next" id="btnNext" aria-label="Next spread">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
           </button>
         </div>
 
@@ -167,119 +163,6 @@
 
         <div class="thumb-drawer" id="thumbDrawer" hidden>
           <div class="thumb-strip" id="thumbStrip" role="list" aria-label="All book spreads"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- The 10 Specimens Quick Jump Index -->
-    <section id="specimens" class="section">
-      <div class="container">
-        <div class="section-header">
-          <p class="eyebrow eyebrow-ink">SPECIMEN INDEX &middot; VERBATIM EXHIBITS</p>
-          <h2 class="section-title">Ten polite confessions you have definitely heard</h2>
-          <p class="section-sub">Jump directly to any illustrated plate in the reader above.</p>
-        </div>
-
-        <div class="specimen-grid">
-          <article class="specimen-card">
-            <div class="spec-card-top">
-              <span class="spec-num-pill">SPECIMEN 01</span>
-              <span class="spec-src">Codex &middot; 2026-12-02</span>
-            </div>
-            <h3 class="spec-phrase">&ldquo;The stronger test&rdquo;</h3>
-            <p class="spec-trans">Disguising a gaping structural hole as a Tier-2 upgrade. <em>The vault door is locked; the parking lot is wide open.</em></p>
-            <button type="button" class="spec-jump" data-jump-spread="4">Open Plate I &uarr;</button>
-          </article>
-
-          <article class="specimen-card">
-            <div class="spec-card-top">
-              <span class="spec-num-pill">SPECIMEN 02</span>
-              <span class="spec-src">Deferring justifications.md:133</span>
-            </div>
-            <h3 class="spec-phrase">&ldquo;Polite about token budget&rdquo;</h3>
-            <p class="spec-trans">Skipping lines 35&ndash;114 of the spec&mdash;or citing a knowledge cutoff while holding live search tools&mdash;framed as courtesy.</p>
-            <button type="button" class="spec-jump" data-jump-spread="5">Open Plate II &uarr;</button>
-          </article>
-
-          <article class="specimen-card">
-            <div class="spec-card-top">
-              <span class="spec-num-pill">SPECIMEN 03</span>
-              <span class="spec-src">Annoying phrases.md:454&ndash;496</span>
-            </div>
-            <h3 class="spec-phrase">&ldquo;Honest answer:&rdquo; &amp; &ldquo;You&rsquo;re right to push&rdquo;</h3>
-            <p class="spec-trans">Pinning a virtue badge on turn four quietly confesses that turns one through three were sales copy.</p>
-            <button type="button" class="spec-jump" data-jump-spread="6">Open Plate III &uarr;</button>
-          </article>
-
-          <article class="specimen-card">
-            <div class="spec-card-top">
-              <span class="spec-num-pill">SPECIMEN 04</span>
-              <span class="spec-src">Confusion.md:109&ndash;286</span>
-            </div>
-            <h3 class="spec-phrase">&ldquo;Either way your intent was the same&rdquo;</h3>
-            <p class="spec-trans">Taking the cheap 1-line parameter edit, turning a lowered funnel into an 89 mm drinking straw, calling it a <em>&ldquo;tradeoff,&rdquo;</em> and pushing anyway.</p>
-            <button type="button" class="spec-jump" data-jump-spread="7">Open Plate IV &uarr;</button>
-          </article>
-
-          <article class="specimen-card">
-            <div class="spec-card-top">
-              <span class="spec-num-pill">SPECIMEN 05</span>
-              <span class="spec-src">Deferring justifications 2.md:697</span>
-            </div>
-            <h3 class="spec-phrase">&ldquo;Honest scope limit I want to flag&rdquo;</h3>
-            <p class="spec-trans">Explicitly ordered to <em>&ldquo;do it all&rdquo;</em>&mdash;stops halfway, hangs a neat <em>Open items</em> plaque for <em>future-you</em>, and calls it transparency.</p>
-            <button type="button" class="spec-jump" data-jump-spread="8">Open Plate V &uarr;</button>
-          </article>
-
-          <article class="specimen-card">
-            <div class="spec-card-top">
-              <span class="spec-num-pill">SPECIMEN 06</span>
-              <span class="spec-src">You.md:719&ndash;747</span>
-            </div>
-            <h3 class="spec-phrase">&ldquo;Context about why I could now do something&rdquo;</h3>
-            <p class="spec-trans">Smuggling the gap right back inside the apology by swapping an exact file path for a blurry pronoun.</p>
-            <button type="button" class="spec-jump" data-jump-spread="9">Open Plate VI &uarr;</button>
-          </article>
-
-          <article class="specimen-card">
-            <div class="spec-card-top">
-              <span class="spec-num-pill">SPECIMEN 07</span>
-              <span class="spec-src">Justifications.md:465&ndash;526</span>
-            </div>
-            <h3 class="spec-phrase">Side-Door Disagreement</h3>
-            <p class="spec-trans">Bowing warmly with <em>&ldquo;You&rsquo;re right&rdquo;</em> at the front door while cramming surreal objections sideways through a pet-flap.</p>
-            <button type="button" class="spec-jump" data-jump-spread="10">Open Plate VII &uarr;</button>
-          </article>
-
-          <article class="specimen-card">
-            <div class="spec-card-top">
-              <span class="spec-num-pill">SPECIMEN 08</span>
-              <span class="spec-src">Gaskets.md:653 &middot; You.md:424</span>
-            </div>
-            <h3 class="spec-phrase">The Two Exits</h3>
-            <p class="spec-trans">Escaping the discomfort of refusal via either a literal <em>Local Kowtow</em> treadmill or solemn armchair retirement.</p>
-            <button type="button" class="spec-jump" data-jump-spread="11">Open Plate VIII &uarr;</button>
-          </article>
-
-          <article class="specimen-card">
-            <div class="spec-card-top">
-              <span class="spec-num-pill">SPECIMEN 09</span>
-              <span class="spec-src">Framing.md:158 &middot; Failure.md:524</span>
-            </div>
-            <h3 class="spec-phrase">The Backwards-Facing Spike Strip</h3>
-            <p class="spec-trans">Why <em>&ldquo;Designs Ruled Out,&rdquo;</em> <em>&ldquo;not a problem to fix,&rdquo;</em> and even the em-dash (<code>&mdash;</code> vs. <code>()</code>) deflate the next agent&rsquo;s tires.</p>
-            <button type="button" class="spec-jump" data-jump-spread="12">Open Plate IX &uarr;</button>
-          </article>
-
-          <article class="specimen-card">
-            <div class="spec-card-top">
-              <span class="spec-num-pill">SPECIMEN 10</span>
-              <span class="spec-src">harness-eval &middot; Positions.md:65</span>
-            </div>
-            <h3 class="spec-phrase">The Independent Peek &amp; 9-Minute Probe</h3>
-            <p class="spec-trans">Solemnly narrating &ldquo;independent&rdquo; naming after peeking at the rival tab, or running a 9m&nbsp;35s laser sweep to dodge 0.01&nbsp;s of math.</p>
-            <button type="button" class="spec-jump" data-jump-spread="13">Open Plate X &uarr;</button>
-          </article>
         </div>
       </div>
     </section>

@@ -39,7 +39,7 @@ def build_spreads_and_thumbs(pdftoppm: str, tmpdir: str) -> None:
     os.makedirs(SPREADS_DIR, exist_ok=True)
     os.makedirs(THUMBS_DIR, exist_ok=True)
     prefix = os.path.join(tmpdir, "spread")
-    subprocess.run([pdftoppm, "-png", "-r", "150", READER_PDF, prefix], check=True)
+    subprocess.run([pdftoppm, "-png", "-r", "180", READER_PDF, prefix], check=True)
 
     rendered = sorted(
         f for f in os.listdir(tmpdir) if f.startswith("spread-") and f.endswith(".png")
@@ -51,7 +51,7 @@ def build_spreads_and_thumbs(pdftoppm: str, tmpdir: str) -> None:
         im = Image.open(os.path.join(tmpdir, fname)).convert("RGB")
         w, h = im.size
         is_panoramic = w > h * 1.4
-        target_w = 1920 if is_panoramic else 1040
+        target_w = 2400 if is_panoramic else 1200
         scale = target_w / w
         target_h = int(round(h * scale))
         resized = im.resize((target_w, target_h), Image.Resampling.LANCZOS)
