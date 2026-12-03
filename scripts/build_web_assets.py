@@ -158,23 +158,17 @@ def build_og_card(tmpdir: str) -> None:
     f_body = ImageFont.truetype(os.path.join(BOOK_FONTS, "Plex-Regular.ttf"), 20)
 
     lx = 68
-    draw.text((lx, 96), "ILLUSTRATED COFFEE-TABLE FIELD GUIDE", font=f_eye, fill=(200, 139, 46))
-    draw.text((lx, 132), "Polite Confessions", font=f_title, fill=(247, 243, 234))
-    draw.text((lx, 208), "What Your Coding Agent Just Admitted", font=f_sub, fill=(221, 213, 199))
-    draw.line([(lx, 260), (lx + 96, 260)], fill=(196, 69, 43), width=3)
+    draw.text((lx, 104), "ILLUSTRATED COFFEE-TABLE BOOK  ·  32 PAGES", font=f_eye, fill=(217, 155, 43))
+    draw.text((lx, 142), "Polite Confessions", font=f_title, fill=(250, 246, 238))
+    draw.text((lx, 218), "A human guide to AI folly", font=f_sub, fill=(221, 213, 199))
+    draw.line([(lx, 272), (lx + 96, 272)], fill=(184, 82, 51), width=3)
 
-    draw.text((lx, 290), "“The stronger test of the edit is…”", font=f_mono, fill=(235, 130, 106))
-    draw.text((lx, 326), "Translation: The vault door is bolted shut.", font=f_body, fill=(247, 243, 234))
-    draw.text((lx, 356), "The screen door out back is wide open.", font=f_body, fill=(247, 243, 234))
+    draw.text((lx, 304), "“You’re absolutely right!”", font=f_sub, fill=(235, 229, 218))
+    draw.text((lx, 344), "“Everything looks clean!”", font=f_sub, fill=(235, 229, 218))
+    draw.text((lx, 384), "“The stronger test would be…”", font=f_sub, fill=(217, 155, 43))
 
-    draw.text(
-        (lx, 424),
-        "10 VERBATIM SPECIMENS  ·  HOOK MUSEUM  ·  32 PAGES",
-        font=f_eye,
-        fill=(167, 176, 186),
-    )
-    draw.text((lx, 496), "Read free online or download the print-ready PDF", font=f_body, fill=(203, 209, 216))
-    draw.text((lx, 532), "politeconfessions.com", font=f_eye, fill=(200, 139, 46))
+    draw.text((lx, 476), "Read free online or download the print-ready PDF", font=f_body, fill=(203, 209, 216))
+    draw.text((lx, 514), "politeconfessions.com", font=f_eye, fill=(217, 155, 43))
 
     bg.save(OG_PATH, "JPEG", quality=90, optimize=True)
     print(f"Built Open Graph share card: {OG_PATH}")

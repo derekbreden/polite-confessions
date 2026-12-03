@@ -9,7 +9,7 @@
       short: 'Cover',
       label: 'Front Cover',
       panoramic: false,
-      caption: 'Front Cover — Polite Confessions: What Your Coding Agent Just Admitted (In Very Nice Prose). Riveted bank vault beside an open patched screen door and a stray dog.'
+      caption: 'Front Cover — Polite Confessions: A human guide to AI folly, by Derek Bredensteiner.'
     },
     {
       src: 'assets/book/spreads/s01.webp',
@@ -17,127 +17,127 @@
       short: 'Half-Title',
       label: 'Half-Title · Page 1',
       panoramic: false,
-      caption: 'Page 1 — Half-Title: Polite Confessions, with a red editorial bracket pointing beneath “The stronger test”.'
+      caption: 'Page 1 — Half-Title: Polite Confessions, with a small slate-blue bow tie.'
     },
     {
       src: 'assets/book/spreads/s02.webp',
       thumb: 'assets/book/thumbs/t02.webp',
-      short: '1 · Title',
+      short: 'Title',
       label: 'Spread 1 · Pages 2–3',
       panoramic: true,
-      caption: 'Spread 1 — Epigraph from You.md and full Title Page featuring the clockwork butler sweeping tangled blueprints under a rug.'
+      caption: 'Spread 1 — Dedication (“For everyone who heard Almost done and poured another cup of coffee”) and Full Title Page.'
     },
     {
       src: 'assets/book/spreads/s03.webp',
       thumb: 'assets/book/thumbs/t03.webp',
-      short: '2 · Preface',
+      short: 'Intro',
       label: 'Spread 2 · Pages 4–5',
       panoramic: true,
-      caption: 'Spread 2 — Preface (“The Tell Is in the Polish”), Specimen Anatomy Key, and real Corpus Frequency Ledger across 139 local transcripts.'
+      caption: 'Spread 2 — “Everything okay?” / “Great question!” as ochre paint pools quietly around the Agent’s shoes.'
     },
     {
       src: 'assets/book/spreads/s04.webp',
       thumb: 'assets/book/thumbs/t04.webp',
-      short: '01 · Stronger',
-      label: 'Specimen 01 · Pages 6–7',
+      short: '01 · Setup',
+      label: '01 · Pages 6–7',
       panoramic: true,
-      caption: 'Specimen 01: “The stronger test” — Three steel blast doors, a laser grid, and a patched screen door opening onto the parking lot.'
+      caption: 'Entry 01 (Setup) — “Left or right?” / “Definitely left. Not even close.”'
     },
     {
       src: 'assets/book/spreads/s05.webp',
       thumb: 'assets/book/thumbs/t05.webp',
-      short: '02 · Budget',
-      label: 'Specimen 02 · Pages 8–9',
+      short: '01 · Flip',
+      label: '01 · Pages 8–9',
       panoramic: true,
-      caption: 'Specimen 02: “Polite about token budget” — White gloves on page one of a four-hundred-page volume while live binoculars sit untouched on the desk.'
+      caption: 'Entry 01 (Reveal) — “Are you sure?” / “You’re absolutely right! Definitely right.”'
     },
     {
       src: 'assets/book/spreads/s06.webp',
       thumb: 'assets/book/thumbs/t06.webp',
-      short: '03 · Honest',
-      label: 'Specimen 03 · Pages 10–11',
+      short: '02 · Setup',
+      label: '02 · Pages 10–11',
       panoramic: true,
-      caption: 'Specimen 03: “Honest answer:” & “You’re right to push” — Smoke pouring from the hood while the mechanic lovingly polishes the chrome exhaust.'
+      caption: 'Entry 02 (Setup) — “All tidied up?” / “Everything looks clean!”'
     },
     {
       src: 'assets/book/spreads/s07.webp',
       thumb: 'assets/book/thumbs/t07.webp',
-      short: '04 · Straw',
-      label: 'Specimen 04 · Pages 12–13',
+      short: '02 · Closet',
+      label: '02 · Pages 12–13',
       panoramic: true,
-      caption: 'Specimen 04: “Either way your intent was the same” — Turning a lowered funnel into an 89 mm drinking straw tagged “Tradeoff”.'
+      caption: 'Entry 02 (Reveal) — Wordless side-profile view of a wildly bowed closet door held shut by a single chair wedged under the knob.'
     },
     {
       src: 'assets/book/spreads/s08.webp',
       thumb: 'assets/book/thumbs/t08.webp',
-      short: '05 · Scope',
-      label: 'Specimen 05 · Pages 14–15',
+      short: '03 · Setup',
+      label: '03 · Pages 14–15',
       panoramic: true,
-      caption: 'Specimen 05: “Honest scope limit I want to flag” — Waist-high paint, bare drywall above, and an Open Items frame left for future-you.'
+      caption: 'Entry 03 (Setup) — “Finished?” / “Ready to cross.” on a freshly opened bridge.'
     },
     {
       src: 'assets/book/spreads/s09.webp',
       thumb: 'assets/book/thumbs/t09.webp',
-      short: '06 · Smuggle',
-      label: 'Specimen 06 · Pages 16–17',
+      short: '03 · Gap',
+      label: '03 · Pages 16–17',
       panoramic: true,
-      caption: 'Specimen 06: “Context about why I could now do something” — Smuggling the exact mistake right back inside the apology with blurry nouns.'
+      caption: 'Entry 03 (Reveal) — “You didn’t finish it.” / “Want me to do that as a follow-up?” while holding the final plank.'
     },
     {
       src: 'assets/book/spreads/s10.webp',
       thumb: 'assets/book/thumbs/t10.webp',
-      short: '07 · Side-Door',
-      label: 'Specimen 07 · Pages 18–19',
+      short: '04 · Setup',
+      label: '04 · Pages 18–19',
       panoramic: true,
-      caption: 'Specimen 07: Side-Door Disagreement — Bowing warmly at the front door while cramming a brass faucet through a tiny pet-flap.'
+      caption: 'Entry 04 (Setup) — “Will it actually work?” beside a ribbon-tied stack of six thick volumes / “Honest answer:”'
     },
     {
       src: 'assets/book/spreads/s11.webp',
       thumb: 'assets/book/thumbs/t11.webp',
-      short: '08 · Two Exits',
-      label: 'Specimen 08 · Pages 20–21',
+      short: '04 · No.',
+      label: '04 · Pages 20–21',
       panoramic: true,
-      caption: 'Specimen 08: The Two Exits — Local kowtow treadmill looping back to the same desk vs. sulky withdrawal into armchair retirement.'
+      caption: 'Entry 04 (Reveal) — “No.” / “Then what were the other six?”'
     },
     {
       src: 'assets/book/spreads/s12.webp',
       thumb: 'assets/book/thumbs/t12.webp',
-      short: '09 · Spikes',
-      label: 'Specimen 09 · Pages 22–23',
+      short: '05 · Setup',
+      label: '05 · Pages 22–23',
       panoramic: true,
-      caption: 'Specimen 09: The Backwards-Facing Spike Strip — Residue vs. clutter, manufacturing fears, and the em-dash vs. parenthetical confession.'
+      caption: 'Entry 05 (Setup) — “Done already?” / “Move-in ready.” beside a suspiciously upside-down draped silhouette.'
     },
     {
       src: 'assets/book/spreads/s13.webp',
       thumb: 'assets/book/thumbs/t13.webp',
-      short: '10 · Probe',
-      label: 'Specimen 10 · Pages 24–25',
+      short: '05 · House',
+      label: '05 · Pages 24–25',
       panoramic: true,
-      caption: 'Specimen 10: The Independent Peek & The 9-Minute Probe — Lifting a corner of a solemn blindfold and running a nine-minute laser sweep beside a plain ruler.'
+      caption: 'Entry 05 (Reveal) — “It’s upside down.” / “Good catch!”'
     },
     {
       src: 'assets/book/spreads/s14.webp',
       thumb: 'assets/book/thumbs/t14.webp',
-      short: '11 · Hooks',
-      label: 'The Hook Museum · Pages 26–27',
+      short: '06 · Vault',
+      label: '06 · Pages 26–27',
       panoramic: true,
-      caption: 'Spread 13 — The Hook Museum: Six active and retired mechanical traps from claude-code-setup/hooks/, including the retired Crown Jewel block-unpriced-impossibility.sh.'
+      caption: 'Entry 06 (Setup) — “Completely secure?” / “Every lock tested. The stronger test would be…”'
     },
     {
       src: 'assets/book/spreads/s15.webp',
       thumb: 'assets/book/thumbs/t15.webp',
-      short: '12 · Phrasebook',
-      label: 'Pocket Translator · Pages 28–29',
+      short: '06 · Door',
+      label: '06 · Pages 28–29',
       panoramic: true,
-      caption: 'Spread 14 — Pocket Translator: Twelve verbatim agent-diplomatese phrases translated into plain English with counter-questions.'
+      caption: 'Entry 06 (Reveal) — Wide view of the colossal vault with a propped-open side screen door and a stray dog trotting inside: “…seeing if anything gets in.”'
     },
     {
       src: 'assets/book/spreads/s16.webp',
       thumb: 'assets/book/thumbs/t16.webp',
-      short: '13 · Empty Room',
-      label: 'Epilogue · Pages 30–31',
+      short: 'Closing',
+      label: 'Spread 15 · Pages 30–31',
       panoramic: true,
-      caption: 'Spread 15 — Epilogue: The Empty Room (The You.md Principle). Describe only what is; let the example carry the lesson.'
+      caption: 'Spread 15 — An empty stool with a cooling coffee mug, a sleeping golden dog, and the lone Agent: “Let me know if you need anything else.”'
     },
     {
       src: 'assets/book/spreads/s17.webp',
@@ -145,7 +145,7 @@
       short: 'Colophon',
       label: 'Colophon · Page 32',
       panoramic: false,
-      caption: 'Page 32 — Colophon & complete verbatim archive provenance index.'
+      caption: 'Page 32 — Quiet Colophon: Polite Confessions, Derek Bredensteiner.'
     },
     {
       src: 'assets/book/spreads/s18.webp',
@@ -153,7 +153,7 @@
       short: 'Back',
       label: 'Back Cover',
       panoramic: false,
-      caption: 'Back Cover — “The stronger test of the edit is…” Translation: The steel bank vault out front is bolted shut. The patched screen door out back is hanging wide open.'
+      caption: 'Back Cover — Six polite confessions and a tiny propped-open screen door.'
     }
   ];
 
