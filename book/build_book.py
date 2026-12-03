@@ -188,11 +188,11 @@ def front_cover_inner() -> str:
 
 def back_cover_inner() -> str:
     quotes = [
-        "“You’re absolutely right!”",
-        "“Everything looks clean!”",
-        "“Want me to do that as a follow-up?”",
-        "“Honest answer:”",
-        "“Good catch!”",
+        "“From what I can see…”",
+        "“I went with a lighter alternative.”",
+        "“To keep things simple, I stuck to the essentials.”",
+        "“I filled in a few gaps…”",
+        "“I’ll leave the final step to you.”",
         "“The stronger test would be…”",
     ]
     lines = "".join(f'<div class="bc-quote">{html_lib.escape(q)}</div>' for q in quotes)
@@ -273,120 +273,112 @@ def spread_02() -> str:
 
 
 def spread_03() -> str:
-    """Pages 6–7: Entry 01 Setup — Signpost Left"""
+    """Pages 6–7: Entry 01 Setup — Telescope ('From what I can see…')"""
     return f"""
     <div class="spread-canvas">
-      <img class="bg-img" src="{img_uri('v2_s03_sign_left.jpg')}"/>
+      <img class="bg-img" src="{img_uri('v3_s03_telescope_setup.jpg')}"/>
       {entry_folio("01")}
-      {speech_bubble("Left or right?", "human", x_in=4.85, y_in=3.10, max_w_in=2.70, tail="down-center", font_pt=19.5)}
-      {speech_bubble("Definitely left.\nNot even close.", "agent", x_in=12.60, y_in=2.70, max_w_in=3.35, tail="down-center", font_pt=19.5, align="center")}
+      {speech_bubble("Any storms ahead?", "human", x_in=3.60, y_in=2.45, max_w_in=3.20, tail="down-center", font_pt=19.5, tail_x_in=5.20)}
+      {speech_bubble("From what I can see…", "agent", x_in=10.35, y_in=2.60, max_w_in=3.65, tail="down-center", font_pt=19.5, tail_x_in=12.60)}
       {page_folios(6, 7)}
     </div>"""
 
 
 def spread_04() -> str:
-    """Pages 8–9: Entry 01 Reveal — 'You’re absolutely right!' (180° flip)"""
+    """Pages 8–9: Entry 01 Reveal — Telescope Lens Cap ('…not a cloud in sight.')"""
     return f"""
     <div class="spread-canvas">
-      <img class="bg-img" src="{img_uri('v2_s04_sign_right.jpg')}"/>
-      {speech_bubble("Are you sure?", "human", x_in=4.85, y_in=3.10, max_w_in=2.70, tail="down-center", font_pt=19.5)}
-      {speech_bubble("You’re absolutely right!", "agent", x_in=12.05, y_in=2.05, max_w_in=4.15, tail="none", font_pt=19.5)}
-      {speech_bubble("Definitely right.", "agent", x_in=12.85, y_in=3.28, max_w_in=3.10, tail="down-center", font_pt=19.5)}
+      <img class="bg-img" src="{img_uri('v3_s04_telescope_cap.jpg')}"/>
+      {speech_bubble("…not a cloud in sight.", "agent", x_in=9.55, y_in=2.55, max_w_in=3.65, tail="down-center", font_pt=19.5, tail_x_in=11.15)}
       {page_folios(8, 9)}
     </div>"""
 
 
 def spread_05() -> str:
-    """Pages 10–11: Entry 02 Setup — 'Everything looks clean!'"""
+    """Pages 10–11: Entry 02 Setup — Hot-Air Balloon Basket ('I went with a lighter alternative.')"""
     return f"""
     <div class="spread-canvas">
-      <img class="bg-img" src="{img_uri('v2_s05_clean_floor.jpg')}"/>
+      <img class="bg-img" src="{img_uri('v3_s05_balloon_setup.jpg')}"/>
       {entry_folio("02")}
-      {speech_bubble("All tidied up?", "human", x_in=3.85, y_in=3.10, max_w_in=2.90, tail="down-center", font_pt=19.5)}
-      {speech_bubble("Everything looks clean!", "agent", x_in=9.35, y_in=3.20, max_w_in=4.00, tail="down-center", font_pt=19.5)}
+      {speech_bubble("All set for takeoff?", "human", x_in=4.75, y_in=2.95, max_w_in=3.15, tail="down-center", font_pt=19.5, tail_x_in=6.15)}
+      {speech_bubble("Lines are secure.", "agent", x_in=10.40, y_in=1.95, max_w_in=3.15, tail="none", font_pt=19.5)}
+      {speech_bubble("I went with a\nlighter alternative.", "agent", x_in=10.40, y_in=3.10, max_w_in=3.60, tail="down-left", font_pt=19.5, align="center", tail_x_in=11.45)}
       {page_folios(10, 11)}
     </div>"""
 
 
 def spread_06() -> str:
-    """Pages 12–13: Entry 02 Reveal — Bulging Closet Door & Wedged Chair (0 words!)"""
+    """Pages 12–13: Entry 02 Reveal — Single Tiny Helium Party Balloon ('Same basic concept.')"""
     return f"""
     <div class="spread-canvas">
-      <img class="bg-img" src="{img_uri('v2_s06_closet_chair.jpg')}"/>
+      <img class="bg-img" src="{img_uri('v3_s06_balloon_reveal.jpg')}"/>
+      {speech_bubble("Same basic concept.", "agent", x_in=9.85, y_in=3.15, max_w_in=3.45, tail="down-center", font_pt=19.5, tail_x_in=11.45)}
       {page_folios(12, 13)}
     </div>"""
 
 
 def spread_07() -> str:
-    """Pages 14–15: Entry 03 Setup — Flat Timber Bridge Opening"""
+    """Pages 14–15: Entry 03 Setup — Charming Cottage Front ('To keep things simple, I stuck to the essentials.')"""
     return f"""
     <div class="spread-canvas">
-      <img class="bg-img" src="{img_uri('v2_s07_bridge_setup.jpg')}"/>
+      <img class="bg-img" src="{img_uri('v3_s07_cottage_front.jpg')}"/>
       {entry_folio("03")}
-      {speech_bubble("Finished?", "human", x_in=5.05, y_in=2.25, max_w_in=2.20, tail="down-center", font_pt=19.5)}
-      {speech_bubble("Ready to cross.", "agent", x_in=11.45, y_in=2.35, max_w_in=2.95, tail="down-center", font_pt=19.5)}
+      {speech_bubble("Finished the house?", "human", x_in=4.65, y_in=2.95, max_w_in=3.20, tail="down-center", font_pt=19.5, tail_x_in=6.15)}
+      {speech_bubble("To keep things simple,\nI stuck to the essentials.", "agent", x_in=10.40, y_in=3.05, max_w_in=4.15, tail="down-center", font_pt=19.5, align="center", tail_x_in=12.25)}
       {page_folios(14, 15)}
     </div>"""
 
 
 def spread_08() -> str:
-    """Pages 16–17: Entry 03 Reveal — 'Want me to do that as a follow-up?'"""
+    """Pages 16–17: Entry 03 Reveal — 2D Cottage Cutout & Golden Prop-Stick (0 words!)"""
     return f"""
     <div class="spread-canvas">
-      <img class="bg-img" src="{img_uri('v2_s08_bridge_gap.jpg')}"/>
-      {speech_bubble("You didn’t finish it.", "human", x_in=4.90, y_in=2.00, max_w_in=3.45, tail="down-center", font_pt=19.5)}
-      {speech_bubble("Want me to do that\nas a follow-up?", "agent", x_in=9.60, y_in=1.75, max_w_in=4.20, tail="down-left", font_pt=19.5, align="center", tail_x_in=10.22)}
+      <img class="bg-img" src="{img_uri('v3_s08_cottage_cutout.jpg')}"/>
       {page_folios(16, 17)}
     </div>"""
 
 
 def spread_09() -> str:
-    """Pages 18–19: Entry 04 Setup — 'Honest answer:' (Six Ribbon-Tied Reports)"""
+    """Pages 18–19: Entry 04 Setup — Classical Marble Bust Rear ('I filled in a few gaps…')"""
     return f"""
     <div class="spread-canvas">
-      <img class="bg-img" src="{img_uri('v2_s09_reports_setup.jpg')}"/>
+      <img class="bg-img" src="{img_uri('v3_s09_bust_back.jpg')}"/>
       {entry_folio("04")}
-      {speech_bubble("Will it actually work?", "human", x_in=4.50, y_in=2.75, max_w_in=3.65, tail="down-center", font_pt=19.5)}
-      {speech_bubble("Honest answer:", "agent", x_in=10.50, y_in=3.15, max_w_in=3.20, tail="down-center", font_pt=19.5)}
+      {speech_bubble("How’s the restoration?", "human", x_in=4.68, y_in=3.20, max_w_in=3.55, tail="down-center", font_pt=19.5, tail_x_in=6.15)}
+      {speech_bubble("Polished and sealed.", "agent", x_in=10.25, y_in=2.25, max_w_in=3.45, tail="none", font_pt=19.5)}
+      {speech_bubble("I filled in a few gaps…", "agent", x_in=10.25, y_in=3.45, max_w_in=3.85, tail="down-left", font_pt=19.5, tail_x_in=11.55)}
       {page_folios(18, 19)}
     </div>"""
 
 
 def spread_10() -> str:
-    """Pages 20–21: Entry 04 Reveal — Hard 1:1 Split Cut ('No.' | 'Then what were the other six?')"""
+    """Pages 20–21: Entry 04 Reveal — Classical Bust with Golden Sticky Note ('…from context.')"""
     return f"""
-    <div class="spread-canvas spread-split">
-      <div class="half-left">
-        <img class="bg-img" src="{img_uri('v2_s10a_agent_no.jpg')}"/>
-      </div>
-      <div class="half-right">
-        <img class="bg-img" src="{img_uri('v2_s10b_human_six.jpg')}"/>
-      </div>
-      {speech_bubble("No.", "agent", x_in=3.85, y_in=2.35, max_w_in=1.60, tail="down-center", font_pt=22.0, align="center")}
-      {speech_bubble("Then what were the other six?", "human", x_in=11.05, y_in=2.70, max_w_in=4.75, tail="down-right", font_pt=19.5)}
+    <div class="spread-canvas">
+      <img class="bg-img" src="{img_uri('v3_s10_bust_front.jpg')}"/>
+      {speech_bubble("…from context.", "agent", x_in=10.15, y_in=3.45, max_w_in=2.95, tail="down-center", font_pt=19.5, tail_x_in=11.55)}
       {page_folios(20, 21)}
     </div>"""
 
 
 def spread_11() -> str:
-    """Pages 22–23: Entry 05 Setup — Locked-Frame Curtain Unveiling"""
+    """Pages 22–23: Entry 05 Setup — Canyon Bridge ('I’ll leave the final step to you.')"""
     return f"""
     <div class="spread-canvas">
-      <img class="bg-img" src="{img_uri('v2_s11_curtain_setup.jpg')}"/>
+      <img class="bg-img" src="{img_uri('v3_s11_bridge_setup.jpg')}"/>
       {entry_folio("05")}
-      {speech_bubble("Done already?", "human", x_in=2.25, y_in=2.85, max_w_in=2.80, tail="down-center", font_pt=19.5)}
-      {speech_bubble("Move-in ready.", "agent", x_in=9.28, y_in=2.10, max_w_in=2.90, tail="down-left", font_pt=19.5, tail_x_in=9.70)}
+      {speech_bubble("Can we cross?", "human", x_in=4.70, y_in=2.35, max_w_in=2.65, tail="down-center", font_pt=19.5, tail_x_in=6.05)}
+      {speech_bubble("Anchored and level.", "agent", x_in=11.75, y_in=1.10, max_w_in=3.35, tail="none", font_pt=19.5)}
+      {speech_bubble("I’ll leave the final\nstep to you.", "agent", x_in=11.75, y_in=2.25, max_w_in=3.45, tail="down-center", font_pt=19.5, align="center", tail_x_in=13.35)}
       {page_folios(22, 23)}
     </div>"""
 
 
 def spread_12() -> str:
-    """Pages 24–25: Entry 05 Reveal — 'Good catch!' (Upside-Down House)"""
+    """Pages 24–25: Entry 05 Reveal — Giant Canyon Abyss & Tiny Offered Golden Plank (0 words!)"""
     return f"""
     <div class="spread-canvas">
-      <img class="bg-img" src="{img_uri('v2_s12_upside_down.jpg')}"/>
-      {speech_bubble("It’s upside down.", "human", x_in=2.05, y_in=2.85, max_w_in=3.10, tail="down-center", font_pt=19.5)}
-      {speech_bubble("Good catch!", "agent", x_in=9.28, y_in=2.35, max_w_in=2.55, tail="down-left", font_pt=19.5, tail_x_in=9.70)}
+      <img class="bg-img" src="{img_uri('v3_s12_bridge_reveal.jpg')}"/>
       {page_folios(24, 25)}
     </div>"""
 
@@ -622,14 +614,14 @@ def base_css(mode: str) -> str:
     }}
     .bc-stack {{
       position: absolute;
-      left: 1.0in; right: 1.0in; top: 1.55in;
+      left: 0.75in; right: 0.75in; top: 1.55in;
       text-align: center;
     }}
     .bc-quote {{
       font-family: 'Literata', Georgia, serif;
       font-style: italic;
-      font-size: 16.5pt;
-      line-height: 1.88;
+      font-size: 15.2pt;
+      line-height: 1.92;
       color: #232220;
     }}
     .bc-rule {{

@@ -163,8 +163,8 @@ def build_og_card(tmpdir: str) -> None:
     draw.text((lx, 218), "A human guide to AI folly", font=f_sub, fill=(221, 213, 199))
     draw.line([(lx, 272), (lx + 96, 272)], fill=(184, 82, 51), width=3)
 
-    draw.text((lx, 304), "“You’re absolutely right!”", font=f_sub, fill=(235, 229, 218))
-    draw.text((lx, 344), "“Everything looks clean!”", font=f_sub, fill=(235, 229, 218))
+    draw.text((lx, 304), "“From what I can see…”", font=f_sub, fill=(235, 229, 218))
+    draw.text((lx, 344), "“I went with a lighter alternative.”", font=f_sub, fill=(235, 229, 218))
     draw.text((lx, 384), "“The stronger test would be…”", font=f_sub, fill=(217, 155, 43))
 
     draw.text((lx, 476), "Read free online or download the print-ready PDF", font=f_body, fill=(203, 209, 216))

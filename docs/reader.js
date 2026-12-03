@@ -38,82 +38,82 @@
     {
       src: 'assets/book/spreads/s04.webp',
       thumb: 'assets/book/thumbs/t04.webp',
-      short: '01 · Setup',
+      short: '01 · Scope',
       label: '01 · Pages 6–7',
       panoramic: true,
-      caption: 'Entry 01 (Setup) — “Left or right?” / “Definitely left. Not even close.”'
+      caption: 'Entry 01 (Setup) — “Any storms ahead?” / “From what I can see…” as the Agent peers intently through a telescope.'
     },
     {
       src: 'assets/book/spreads/s05.webp',
       thumb: 'assets/book/thumbs/t05.webp',
-      short: '01 · Flip',
+      short: '01 · Cap',
       label: '01 · Pages 8–9',
       panoramic: true,
-      caption: 'Entry 01 (Reveal) — “Are you sure?” / “You’re absolutely right! Definitely right.”'
+      caption: 'Entry 01 (Reveal) — Pulled back to reveal a snug ochre-gold lens cap still fastened over the front of the telescope: “…not a cloud in sight.”'
     },
     {
       src: 'assets/book/spreads/s06.webp',
       thumb: 'assets/book/thumbs/t06.webp',
-      short: '02 · Setup',
+      short: '02 · Basket',
       label: '02 · Pages 10–11',
       panoramic: true,
-      caption: 'Entry 02 (Setup) — “All tidied up?” / “Everything looks clean!”'
+      caption: 'Entry 02 (Setup) — “All set for takeoff?” beside a wicker balloon basket with four straight ropes rising off the page / “Lines are secure. I went with a lighter alternative.”'
     },
     {
       src: 'assets/book/spreads/s07.webp',
       thumb: 'assets/book/thumbs/t07.webp',
-      short: '02 · Closet',
+      short: '02 · Balloon',
       label: '02 · Pages 12–13',
       panoramic: true,
-      caption: 'Entry 02 (Reveal) — Wordless side-profile view of a wildly bowed closet door held shut by a single chair wedged under the knob.'
+      caption: 'Entry 02 (Reveal) — Camera lifted to show all four ropes converging on a single tiny ochre-gold party balloon: “Same basic concept.”'
     },
     {
       src: 'assets/book/spreads/s08.webp',
       thumb: 'assets/book/thumbs/t08.webp',
-      short: '03 · Setup',
+      short: '03 · House',
       label: '03 · Pages 14–15',
       panoramic: true,
-      caption: 'Entry 03 (Setup) — “Finished?” / “Ready to cross.” on a freshly opened bridge.'
+      caption: 'Entry 03 (Setup) — “Finished the house?” beside a charming finished cottage front / “To keep things simple, I stuck to the essentials.”'
     },
     {
       src: 'assets/book/spreads/s09.webp',
       thumb: 'assets/book/thumbs/t09.webp',
-      short: '03 · Gap',
+      short: '03 · Cutout',
       label: '03 · Pages 16–17',
       panoramic: true,
-      caption: 'Entry 03 (Reveal) — “You didn’t finish it.” / “Want me to do that as a follow-up?” while holding the final plank.'
+      caption: 'Entry 03 (Reveal) — Wordless rear walk-around revealing the house is a wafer-thin flat facade held upright by one diagonal ochre-gold wooden strut.'
     },
     {
       src: 'assets/book/spreads/s10.webp',
       thumb: 'assets/book/thumbs/t10.webp',
-      short: '04 · Setup',
+      short: '04 · Bust',
       label: '04 · Pages 18–19',
       panoramic: true,
-      caption: 'Entry 04 (Setup) — “Will it actually work?” beside a ribbon-tied stack of six thick volumes / “Honest answer:”'
+      caption: 'Entry 04 (Setup) — “How’s the restoration?” behind a classical marble bust on a pedestal / “Polished and sealed. I filled in a few gaps…”'
     },
     {
       src: 'assets/book/spreads/s11.webp',
       thumb: 'assets/book/thumbs/t11.webp',
-      short: '04 · No.',
+      short: '04 · Note',
       label: '04 · Pages 20–21',
       panoramic: true,
-      caption: 'Entry 04 (Reveal) — “No.” / “Then what were the other six?”'
+      caption: 'Entry 04 (Reveal) — Front view of the marble bust revealing a blank face covered by a single slightly askew ochre-gold sticky note with a tiny smiley face: “…from context.”'
     },
     {
       src: 'assets/book/spreads/s12.webp',
       thumb: 'assets/book/thumbs/t12.webp',
-      short: '05 · Setup',
+      short: '05 · Bridge',
       label: '05 · Pages 22–23',
       panoramic: true,
-      caption: 'Entry 05 (Setup) — “Done already?” / “Move-in ready.” beside a suspiciously upside-down draped silhouette.'
+      caption: 'Entry 05 (Setup) — “Can we cross?” on a clean level bridge extending off the right edge / “Anchored and level. I’ll leave the final step to you.”'
     },
     {
       src: 'assets/book/spreads/s13.webp',
       thumb: 'assets/book/thumbs/t13.webp',
-      short: '05 · House',
+      short: '05 · Plank',
       label: '05 · Pages 24–25',
       panoramic: true,
-      caption: 'Entry 05 (Reveal) — “It’s upside down.” / “Good catch!”'
+      caption: 'Entry 05 (Reveal) — Wordless wide pullback revealing the bridge ends halfway across a vast chasm while the Agent politely holds out one comically short ochre-gold plank.'
     },
     {
       src: 'assets/book/spreads/s14.webp',
