@@ -473,6 +473,11 @@
     }
   }
 
+  window.addEventListener('hashchange', () => {
+    applyInitialHash();
+    render();
+  });
+
   buildThumbs();
   applyInitialHash();
   render();
