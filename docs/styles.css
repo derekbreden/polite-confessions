@@ -304,14 +304,14 @@ button, input { font: inherit; }
 }
 .book-open-pill {
   position: absolute;
-  right: 16px; bottom: 16px;
-  padding: 7px 14px;
+  right: 14px; top: 14px;
+  padding: 6px 13px;
   border-radius: 999px;
   background: rgba(21, 26, 32, 0.88);
   border: 1px solid rgba(200, 139, 46, 0.55);
   color: var(--paper);
   font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   font-weight: 600;
   letter-spacing: 0.04em;
 }
