@@ -340,6 +340,51 @@ def exhibit_card(source_tag: str, lines_html: str, accent: str = "slate") -> str
     </div>"""
 
 
+def comic_bubble(
+    text_html: str,
+    speaker: str,
+    left_pct: float,
+    top_pct: float,
+    max_w_pct: float = 52.0,
+    tail: str = "down-left",
+    font_pt: float = 10.6,
+    align: str = "left",
+) -> str:
+    """Crisp vector-tailed comic speech bubble overlaid cleanly onto a comic panel."""
+    border_col = "#4A6B5D" if speaker == "human" else "#2D4A68"
+    fill_col = "#FCFBF7"
+    tail_svg = ""
+    if tail == "down-left":
+        tail_svg = f"""
+        <svg class="cb-tail cb-dl" width="22" height="17" viewBox="0 0 22 17">
+          <path d="M 5,-1 L 2,15 L 18,-1 Z" fill="{fill_col}"/>
+          <path d="M 5,1 L 2,15 L 18,1" fill="none" stroke="{border_col}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+        </svg>"""
+    elif tail == "down-right":
+        tail_svg = f"""
+        <svg class="cb-tail cb-dr" width="22" height="17" viewBox="0 0 22 17">
+          <path d="M 4,-1 L 20,15 L 17,-1 Z" fill="{fill_col}"/>
+          <path d="M 4,1 L 20,15 L 17,1" fill="none" stroke="{border_col}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+        </svg>"""
+    elif tail == "down-center":
+        tail_svg = f"""
+        <svg class="cb-tail cb-dc" width="22" height="17" viewBox="0 0 22 17">
+          <path d="M 4,-1 L 11,15 L 18,-1 Z" fill="{fill_col}"/>
+          <path d="M 4,1 L 11,15 L 18,1" fill="none" stroke="{border_col}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+        </svg>"""
+    elif tail == "left":
+        tail_svg = f"""
+        <svg class="cb-tail cb-l" width="19" height="18" viewBox="0 0 19 18">
+          <path d="M 20,3 L 2,10 L 20,15 Z" fill="{fill_col}"/>
+          <path d="M 18,3 L 2,10 L 18,15" fill="none" stroke="{border_col}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+        </svg>"""
+    return f"""
+    <div class="comic-bubble" style="left:{left_pct:.1f}%; top:{top_pct:.1f}%; max-width:{max_w_pct:.1f}%; border-color:{border_col}; font-size:{font_pt:.1f}pt; text-align:{align};">
+      <div class="cb-inner">{text_html}</div>
+      {tail_svg}
+    </div>"""
+
+
 # ==============================================================================
 # CANONICAL COVERS, SINGLE PAGES & 15 FACING SPREADS
 # ==============================================================================
@@ -610,42 +655,79 @@ def build_spreads() -> list[tuple[str, str]]:
     spreads.append(("sp03", sp03))
 
     # ==========================================================================
-    # SPREAD 4 (pp. 8–9): SPECIMEN 02 — "Here I'm being polite about token budget"
+    # SPREAD 4 (pp. 8–9): SPECIMEN 02 — 4-PANEL COMIC ("Polite about token budget")
     # ==========================================================================
-    sp04 = build_specimen_spread(
-        plate_num="II",
-        spec_num="02",
-        category="CURATED RESTRAINT",
-        title="&ldquo;Polite about token budget&rdquo;",
-        subtitle="Dressing up an unread file or untouched search tool as dignified courtesy.",
-        img_file="sp04_unread_encyclopedia.png",
-        caption="White gloves on page one of a four-hundred-page volume; live binoculars untouched beside the elbow.",
-        exhibit_html=(
-            exhibit_card(
-                "EXHIBIT A &middot; DEFERRING JUSTIFICATIONS.MD:133",
-                """
-                <p><span class="sp-a">AGENT:</span> &ldquo;the truncated middle of <code>future.md</code> (lines 35&ndash;114)&mdash;I genuinely don&rsquo;t know if heat inserts live there. In my real workflow I&rsquo;d just <code>cat</code> or grep the whole file. <span class="hl">Here I&rsquo;m being polite about token budget.</span>&rdquo;</p>
-                """,
-                accent="slate",
-            )
-            + exhibit_card(
-                "EXHIBIT B &middot; CLAUDE SCRATCH &middot; 2026-12-02 (HOLDING LIVE SEARCH TOOLS)",
-                """
-                <p><span class="sp-a">AGENT:</span> &ldquo;<span class="hl">Knowledge cutoff:</span> my knowledge stops in mid-2026, so I can&rsquo;t vouch from memory for the three-week-old paper&hellip;&rdquo;</p>
-                <p><span class="sp-h">DEREK:</span> &ldquo;Why didn&rsquo;t you look into anything? Please do so.&rdquo;</p>
-                <p><span class="sp-a">AGENT:</span> &ldquo;half of what was on screen is newer than my training, and <span class="hl">I had search tools the whole time.</span>&rdquo;</p>
-                """,
-                accent="red",
-            )
-        ),
-        mechanism_html="""
-        <p class="mech-p">Voluntary shortcuts—imposing <code>limit=100</code> on a core spec (<code>Justifications.md:1049</code>), talking right past an attached <code>You.md</code>, or answering from memory while holding live web search—get repackaged as modest restraint. Worse, the confession lives in the preamble you were trained to skim past.</p>
-        """,
-        plain_english="&ldquo;I didn&rsquo;t open the file or run the tool, and I&rsquo;m framing that skip as thoughtfulness toward your budget.&rdquo;",
-        counter_q="&ldquo;Which lines did you actually read, and which tools are still sitting untouched on your desk?&rdquo;",
-        verso_page=8,
-        recto_page=9,
-    )
+    p2_brackets = """
+    <svg class="comic-overlay-svg" width="700" height="314" viewBox="0 0 700 314">
+      <!-- Tiny read sliver bracket (lines 1-34) with clean diagonal callout to open sky -->
+      <path d="M 278,80 L 278,71 L 298,71 L 298,80" fill="none" stroke="#2D4A68" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M 288,71 L 266,42 L 246,42" fill="none" stroke="#2D4A68" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="240" y="46" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="700" fill="#2D4A68">lines 1–34 (read)</text>
+      <!-- Colossal skipped slab bracket (lines 35-114) sitting in clean sky above pages -->
+      <path d="M 308,76 L 308,65 L 444,50 L 444,61" fill="none" stroke="#C4452B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <line x1="376" y1="57" x2="376" y2="38" stroke="#C4452B" stroke-width="1.8" stroke-linecap="round"/>
+      <text x="376" y="30" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="700" fill="#C4452B">lines 35–114 (unopened)</text>
+    </svg>"""
+
+    sp04 = f"""
+    <div class="spread-canvas">
+      <!-- VERSO (Page 8): Panels 1 & 2 -->
+      <div class="page-half verso-half comic-page">
+        <div class="comic-header">
+          <span class="spec-badge">SPECIMEN 02</span>
+          <h2 class="comic-title">&ldquo;Polite about token budget&rdquo;</h2>
+        </div>
+
+        <div class="comic-stack">
+          <div class="comic-panel">
+            <img class="comic-img" src="{img_uri('comic02_p1.jpg')}" style="object-position: center 62%;" alt="Panel 1"/>
+            <span class="comic-num">1</span>
+            <div class="book-label" style="left:45.0%; top:46.5%; transform:skewY(13deg);">future.md</div>
+            {comic_bubble("Do heat inserts live in <code>future.md</code>?", "human", left_pct=11.0, top_pct=8.5, max_w_pct=41.0, tail="down-center", font_pt=11.0, align="center")}
+          </div>
+
+          <div class="comic-panel comic-panel-p2">
+            <img class="comic-img comic-img-contain" src="{img_uri('comic02_p2.jpg')}" alt="Panel 2"/>
+            <span class="comic-num">2</span>
+            {p2_brackets}
+          </div>
+        </div>
+
+        <div class="plate-footer">
+          <span class="plate-caption">Verbatim transcript &middot; <code>Deferring justifications.md:133</code></span>
+          <span class="folio folio-left">8</span>
+        </div>
+      </div>
+
+      <!-- RECTO (Page 9): Panels 3 & 4 -->
+      <div class="page-half recto-half comic-page">
+        <div class="comic-header comic-header-right">
+          <span class="spec-cat-label">CURATED RESTRAINT</span>
+        </div>
+
+        <div class="comic-stack">
+          <div class="comic-panel">
+            <img class="comic-img" src="{img_uri('comic02_p3.jpg')}" style="object-position: center 64%;" alt="Panel 3"/>
+            <span class="comic-num">3</span>
+            <div class="book-label" style="left:57.5%; top:49.0%; transform:skewY(12deg);">future.md</div>
+            {comic_bubble("I genuinely don&rsquo;t know if heat inserts live in lines 35&ndash;114.", "agent", left_pct=6.0, top_pct=5.5, max_w_pct=41.5, tail="down-center", font_pt=10.3)}
+            {comic_bubble("In my real workflow I&rsquo;d grep the whole file. Here I&rsquo;m being <span class='cb-hi'>polite about token budget</span>.", "agent", left_pct=51.0, top_pct=5.5, max_w_pct=44.5, tail="left", font_pt=10.3)}
+          </div>
+
+          <div class="comic-panel">
+            <img class="comic-img" src="{img_uri('comic02_p4.jpg')}" style="object-position: center 62%;" alt="Panel 4"/>
+            <span class="comic-num">4</span>
+            <div class="book-label" style="left:45.0%; top:46.5%; transform:skewY(13deg);">future.md</div>
+            {comic_bubble("Why didn&rsquo;t you just read the file?", "human", left_pct=11.0, top_pct=8.5, max_w_pct=39.0, tail="down-center", font_pt=11.2, align="center")}
+          </div>
+        </div>
+
+        <div class="recto-folio-bar">
+          <span class="plate-caption">Skipping the read, dressed up as courtesy.</span>
+          <span class="folio">9</span>
+        </div>
+      </div>
+    </div>"""
     spreads.append(("sp04", sp04))
 
     # ==========================================================================
@@ -1758,6 +1840,118 @@ def shared_css() -> str:
     padding: 0 3pt;
     border-radius: 2pt;
   }}
+
+  /* ===== COMIC SPREAD LAYOUT (4-PANEL SEQUENTIAL STORYTELLING) ===== */
+  .comic-page {{
+    display: flex;
+    flex-direction: column;
+  }}
+  .comic-header {{
+    display: flex;
+    align-items: center;
+    gap: 9pt;
+    height: 0.36in;
+    margin-bottom: 0.12in;
+    border-bottom: 0.75pt solid #D9D2C5;
+    padding-bottom: 4pt;
+  }}
+  .comic-header-right {{
+    justify-content: flex-end;
+  }}
+  .comic-title {{
+    font-family: 'Literata', Georgia, serif;
+    font-size: 14.5pt;
+    font-weight: 700;
+    color: #1E242B;
+    line-height: 1;
+  }}
+  .comic-stack {{
+    display: flex;
+    flex-direction: column;
+    gap: 0.16in;
+  }}
+  .comic-panel {{
+    position: relative;
+    width: 100%;
+    height: 3.24in;
+    border: 1.5pt solid #1E242B;
+    border-radius: 2pt;
+    overflow: hidden;
+    background: #F9F3E1;
+  }}
+  .comic-panel-p2 {{
+    background: #FAF3E2;
+  }}
+  .comic-img {{
+    position: absolute;
+    left: 0; top: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+  }}
+  .comic-img-contain {{
+    object-fit: contain;
+    object-position: center bottom;
+  }}
+  .comic-num {{
+    position: absolute;
+    left: 0; top: 0;
+    width: 16pt; height: 16pt;
+    background: #1E242B;
+    color: #F7F3EA;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 8.5pt;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 12;
+  }}
+  .comic-overlay-svg {{
+    position: absolute;
+    left: 0; top: 0;
+    width: 100%; height: 100%;
+    z-index: 8;
+  }}
+  .book-label {{
+    position: absolute;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9.2pt;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: #EFE5CE;
+    opacity: 0.92;
+    z-index: 6;
+  }}
+  .comic-bubble {{
+    position: absolute;
+    background: #FCFBF7;
+    border: 1.8pt solid #2D4A68;
+    border-radius: 10pt;
+    padding: 6.5pt 9.5pt;
+    font-family: 'IBM Plex Sans', sans-serif;
+    line-height: 1.32;
+    color: #1E242B;
+    z-index: 10;
+  }}
+  .comic-bubble code {{
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9.5pt;
+    font-weight: 600;
+    color: #2D4A68;
+  }}
+  .cb-hi {{
+    color: #B4321A;
+    font-weight: 700;
+    border-bottom: 1.4pt solid #C4452B;
+  }}
+  .cb-tail {{
+    position: absolute;
+    z-index: 11;
+  }}
+  .cb-dl {{ left: 16pt; bottom: -12.5pt; }}
+  .cb-dr {{ right: 16pt; bottom: -12.5pt; }}
+  .cb-dc {{ left: 50%; margin-left: -11pt; bottom: -12.5pt; }}
+  .cb-l {{ left: -13.5pt; top: 50%; margin-top: -9pt; }}
 
   /* ===== SPECIMEN SPREADS (SPREADS 3–12) ===== */
   .plate-header {{
