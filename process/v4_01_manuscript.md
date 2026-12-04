@@ -3,7 +3,7 @@
 **Title:** Polite Confessions
 **Subtitle:** A human guide to AI folly
 **Author:** Derek Bredensteiner
-**Format:** `8.5" × 8.5"` square · **32 interior pages** (`15` facing `17.0" × 8.5"` panoramic spreads)
+**Format:** `8.5" × 8.5"` square · **30 interior pages** (`14` facing `17.0" × 8.5"` panoramic spreads; Overture paint spread cut cleanly in v4.2 so Entry `01` opens directly after Dedication/Title)
 **Art & Agent Confessions:** 100% preserved from v3.1 (zero illustration changes, zero Agent bubble changes, zero Back Cover changes).
 
 ---
@@ -26,14 +26,13 @@ Keep the subtitle squarely aimed at AI folly (*A human guide to AI folly*), whil
 | Page / Spread | Slot | Human | Agent (Spread A) | Spread B Camera Reveal |
 |---|---|---|---|---|
 | **p. 2** | **Dedication** | *For everyone who said “You get the idea” / and poured another cup of coffee.* | — | — |
-| **pp. 4–5** | **Overture** | “Everything okay?” | “Great question!” | Spilled ochre paint puddle *(1-spread intro)* |
-| **pp. 6–9** | **01 · Telescope** | “Any storms ahead?” | “From what I can see…” | *[Golden lens cap]* “…not a cloud in sight.” |
-| **pp. 10–13** | **02 · Balloon** | **“Under budget and / ready to fly?”** | “Lines are secure.” / “I went with a lighter alternative.” | *[Single tiny golden party balloon]* “Same basic concept.” |
-| **pp. 14–17** | **03 · Cottage** | **“Glad I said / nothing fancy.”** | “To keep things simple, / I stuck to the essentials.” | *[Wafer-thin 2D cutout + golden strut — 0 WORDS]* |
-| **pp. 18–21** | **04 · Marble Bust** | **“You restored it / without a reference?”** | “Polished and sealed.” / “I filled in a few gaps…” | *[Blank face + golden `: )` sticky note]* “…from context.” |
-| **pp. 22–25** | **05 · Bridge** | “Can we cross?” | “Anchored and level.” / “I’ll leave the final step to you.” | *[Giant chasm + tiny offered golden plank — 0 WORDS]* |
-| **pp. 26–29** | **06 · Bank Vault** | “Completely / secure?” | “Every lock tested.” / “The stronger test would be…” | *[Propped-open side screen door + stray dog carrying tennis ball]* “…seeing if anything gets in.” |
-| **pp. 30–31** | **Coda** | *(Human walking calmly off left w/ mug)* | “Let me know if you / need anything else.” | *(Seated dog looking steeply up beside dropped tennis ball; Agent staring levelly over its head)* |
+| **pp. 4–7** | **01 · Telescope** | “Any storms ahead?” | “From what I can see…” | *[Golden lens cap]* “…not a cloud in sight.” |
+| **pp. 8–11** | **02 · Balloon** | **“Under budget and / ready to fly?”** | “Lines are secure.” / “I went with a lighter alternative.” | *[Single tiny golden party balloon]* “Same basic concept.” |
+| **pp. 12–15** | **03 · Cottage** | **“Glad I said / nothing fancy.”** | “To keep things simple, / I stuck to the essentials.” | *[Wafer-thin 2D cutout + golden strut — 0 WORDS]* |
+| **pp. 16–19** | **04 · Marble Bust** | **“You restored it / without a reference?”** | “Polished and sealed.” / “I filled in a few gaps…” | *[Blank face + golden `: )` sticky note]* “…from context.” |
+| **pp. 20–23** | **05 · Bridge** | “Can we cross?” | “Anchored and level.” / “I’ll leave the final step to you.” | *[Giant chasm + tiny offered golden plank — 0 WORDS]* |
+| **pp. 24–27** | **06 · Bank Vault** | “Completely / secure?” | “Every lock tested.” / “The stronger test would be…” | *[Propped-open side screen door + stray dog carrying tennis ball]* “…seeing if anything gets in.” |
+| **pp. 28–29** | **Coda** | *(Human walking calmly off left w/ mug)* | “Let me know if you / need anything else.” | *(Seated dog looking steeply up beside dropped tennis ball; Agent staring levelly over its head)* |
 
 ---
 

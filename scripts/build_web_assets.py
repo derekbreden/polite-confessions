@@ -36,16 +36,18 @@ def find_pdftoppm() -> str:
 
 
 def build_spreads_and_thumbs(pdftoppm: str, tmpdir: str) -> None:
-    os.makedirs(SPREADS_DIR, exist_ok=True)
-    os.makedirs(THUMBS_DIR, exist_ok=True)
+    for d in (SPREADS_DIR, THUMBS_DIR):
+        if os.path.exists(d):
+            shutil.rmtree(d)
+        os.makedirs(d, exist_ok=True)
     prefix = os.path.join(tmpdir, "spread")
     subprocess.run([pdftoppm, "-png", "-r", "180", READER_PDF, prefix], check=True)
 
     rendered = sorted(
         f for f in os.listdir(tmpdir) if f.startswith("spread-") and f.endswith(".png")
     )
-    if len(rendered) != 19:
-        raise RuntimeError(f"Expected 19 reader spread pages, got {len(rendered)}")
+    if len(rendered) != 18:
+        raise RuntimeError(f"Expected 18 reader spread pages, got {len(rendered)}")
 
     for idx, fname in enumerate(rendered):
         im = Image.open(os.path.join(tmpdir, fname)).convert("RGB")
@@ -68,6 +70,8 @@ def build_spreads_and_thumbs(pdftoppm: str, tmpdir: str) -> None:
 
 
 def build_single_pages(pdftoppm: str, tmpdir: str) -> None:
+    if os.path.exists(PAGES_DIR):
+        shutil.rmtree(PAGES_DIR)
     os.makedirs(PAGES_DIR, exist_ok=True)
 
     cover_front = Image.open(os.path.join(tmpdir, "spread-01.png")).convert("RGB")
@@ -75,9 +79,9 @@ def build_single_pages(pdftoppm: str, tmpdir: str) -> None:
         os.path.join(PAGES_DIR, "p00.webp"), "WEBP", quality=88, method=6
     )
 
-    cover_back = Image.open(os.path.join(tmpdir, "spread-19.png")).convert("RGB")
+    cover_back = Image.open(os.path.join(tmpdir, "spread-18.png")).convert("RGB")
     cover_back.resize((1080, 1080), Image.Resampling.LANCZOS).save(
-        os.path.join(PAGES_DIR, "p33.webp"), "WEBP", quality=88, method=6
+        os.path.join(PAGES_DIR, "p31.webp"), "WEBP", quality=88, method=6
     )
 
     prefix = os.path.join(tmpdir, "lulu")
@@ -85,8 +89,8 @@ def build_single_pages(pdftoppm: str, tmpdir: str) -> None:
     lulu_files = sorted(
         f for f in os.listdir(tmpdir) if f.startswith("lulu-") and f.endswith(".png")
     )
-    if len(lulu_files) != 32:
-        raise RuntimeError(f"Expected 32 Lulu interior pages, got {len(lulu_files)}")
+    if len(lulu_files) != 30:
+        raise RuntimeError(f"Expected 30 Lulu interior pages, got {len(lulu_files)}")
 
     for page_num, fname in enumerate(lulu_files, start=1):
         im = Image.open(os.path.join(tmpdir, fname)).convert("RGB")
@@ -102,7 +106,7 @@ def build_single_pages(pdftoppm: str, tmpdir: str) -> None:
             method=6,
         )
 
-    print("Built 34 trimmed 8.5x8.5 square single-page images (Cover + pp. 1–32 + Back).")
+    print("Built 32 trimmed 8.5x8.5 square single-page images (Cover + pp. 1–30 + Back).")
 
 
 def build_og_card(tmpdir: str) -> None:
@@ -158,7 +162,7 @@ def build_og_card(tmpdir: str) -> None:
     f_body = ImageFont.truetype(os.path.join(BOOK_FONTS, "Plex-Regular.ttf"), 20)
 
     lx = 68
-    draw.text((lx, 104), "ILLUSTRATED COFFEE-TABLE BOOK  ·  32 PAGES", font=f_eye, fill=(217, 155, 43))
+    draw.text((lx, 104), "ILLUSTRATED COFFEE-TABLE BOOK  ·  30 PAGES", font=f_eye, fill=(217, 155, 43))
     draw.text((lx, 142), "Polite Confessions", font=f_title, fill=(250, 246, 238))
     draw.text((lx, 218), "A human guide to AI folly", font=f_sub, fill=(221, 213, 199))
     draw.line([(lx, 272), (lx + 96, 272)], fill=(184, 82, 51), width=3)

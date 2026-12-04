@@ -2,7 +2,7 @@
 
 ### *A human guide to AI folly*
 
-A minimalist 32-page (`8.5" × 8.5"`) illustrated coffee-table picture book of six reassuring, innocuous-sounding phrases AI proactively slips into its answer—followed by the camera turn that shows what they actually meant. Readable free online at **[politeconfessions.com](https://politeconfessions.com/)** and packaged ready for Lulu Press print-on-demand hardcover/paperback printing.
+A minimalist 30-page (`8.5" × 8.5"`) illustrated coffee-table picture book of six reassuring, innocuous-sounding phrases AI proactively slips into its answer—followed by the camera turn that shows what they actually meant. Readable free online at **[politeconfessions.com](https://politeconfessions.com/)** and packaged ready for Lulu Press print-on-demand hardcover printing.
 
 ---
 
@@ -17,7 +17,7 @@ Six cross-model polite confessions, each staged across two panoramic spreads (Re
 5. **“I’ll leave the final step to you.”** — A level bridge ending halfway across a vast canyon while the Agent politely offers one comically short wooden plank.
 6. **“The stronger test would be…”** → **“…seeing if anything gets in.”** — A colossal bolted steel bank vault with a propped-open side screen door and a stray dog trotting inside.
 
-Bookended by **“Great question!”** (Spread 2) and **“Let me know if you need anything else.”** (Spread 15).
+Closed by **“Let me know if you need anything else.”** (Closing Spread, pp. 28–29).
 
 ---
 
@@ -25,8 +25,8 @@ Bookended by **“Great question!”** (Spread 2) and **“Let me know if you ne
 
 | File | Spec | Purpose |
 |---|---|---|
-| `Polite_Confessions_Reader_Spreads.pdf` | 19 pages (`8.5"×8.5"` covers/half-title/colophon + 15 facing `17"×8.5"` spreads) | Screen reading & sharing |
-| `Polite_Confessions_Lulu_Interior.pdf` | 32 single pages @ `8.75"×8.75"` (`0.125"` bleed all 4 sides, zero crop marks) | Lulu Press Hardcover Casewrap interior (upload with Cover PDF) |
+| `Polite_Confessions_Reader_Spreads.pdf` | 18 pages (`8.5"×8.5"` covers/half-title/colophon + 14 facing `17"×8.5"` spreads) | Screen reading & sharing |
+| `Polite_Confessions_Lulu_Interior.pdf` | 30 single pages @ `8.75"×8.75"` (`0.125"` bleed all 4 sides, zero crop marks) | Lulu Press Hardcover Casewrap interior (upload with Cover PDF) |
 | `Polite_Confessions_Cover.pdf` | 1-page `19.00"×10.25"` full-wrap Casewrap cover (`0.625"` wrap, `0.25"` spine, barcode zone clear) | Lulu Press Hardcover Casewrap direct-upload cover (upload with Interior PDF) |
 
 ---

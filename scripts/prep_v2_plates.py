@@ -281,10 +281,7 @@ def main():
     prep_square("v2_cover_front.jpg", scale_size=1560, offset_y=75)
     prep_square("v2_p03_title.jpg", scale_size=1580, offset_y=45)
 
-    # Preserved Overture (Spread 2)
-    prep_centered_spread("v2_s02_paint.jpg", target_ground_y=1470, scale_h=1600, extend_ground_edges=False)
-
-    # Entry 01 (Spreads 3–4 — Telescope & Ochre-Gold Lens Cap)
+    # Entry 01 (Spreads 2–3 — Telescope & Ochre-Gold Lens Cap)
     prep_right_flush("v3_s03_telescope_setup.jpg", target_ground_y=1530, scale_h=1600, left_split_x_raw=680, left_shift_px=-240)
     prep_centered_spread("v3_s04_telescope_cap.jpg", target_ground_y=1530, scale_h=1600, extend_ground_edges=True)
 

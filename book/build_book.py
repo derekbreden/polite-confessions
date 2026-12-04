@@ -221,7 +221,7 @@ def page_1_half_title_inner() -> str:
     </div>"""
 
 
-def page_32_colophon_inner() -> str:
+def page_30_colophon_inner() -> str:
     return f"""
     <div class="single-canvas page-quiet">
       <div class="colophon-block">
@@ -262,40 +262,29 @@ def spread_01() -> str:
 
 
 def spread_02() -> str:
-    """Pages 4–5: Intro — 'Great question!' (Spilled ochre paint puddle)"""
-    return f"""
-    <div class="spread-canvas">
-      <img class="bg-img" src="{img_uri('v2_s02_paint.jpg')}"/>
-      {speech_bubble("Everything okay?", "human", x_in=4.75, y_in=2.75, max_w_in=3.10, tail="down-center", font_pt=19.5)}
-      {speech_bubble("Great question!", "agent", x_in=10.35, y_in=3.20, max_w_in=3.10, tail="down-center", font_pt=19.5)}
-      {page_folios(4, 5)}
-    </div>"""
-
-
-def spread_03() -> str:
-    """Pages 6–7: Entry 01 Setup — Telescope ('From what I can see…')"""
+    """Pages 4–5: Entry 01 Setup — Telescope ('From what I can see…')"""
     return f"""
     <div class="spread-canvas">
       <img class="bg-img" src="{img_uri('v3_s03_telescope_setup.jpg')}"/>
       {entry_folio("01")}
       {speech_bubble("Any storms ahead?", "human", x_in=3.60, y_in=2.45, max_w_in=3.20, tail="down-center", font_pt=19.5, tail_x_in=5.20)}
       {speech_bubble("From what I can see…", "agent", x_in=10.35, y_in=2.60, max_w_in=3.65, tail="down-center", font_pt=19.5, tail_x_in=12.60)}
+      {page_folios(4, 5)}
+    </div>"""
+
+
+def spread_03() -> str:
+    """Pages 6–7: Entry 01 Reveal — Telescope Lens Cap ('…not a cloud in sight.')"""
+    return f"""
+    <div class="spread-canvas">
+      <img class="bg-img" src="{img_uri('v3_s04_telescope_cap.jpg')}"/>
+      {speech_bubble("…not a cloud in sight.", "agent", x_in=9.55, y_in=2.55, max_w_in=3.65, tail="down-center", font_pt=19.5, tail_x_in=11.15)}
       {page_folios(6, 7)}
     </div>"""
 
 
 def spread_04() -> str:
-    """Pages 8–9: Entry 01 Reveal — Telescope Lens Cap ('…not a cloud in sight.')"""
-    return f"""
-    <div class="spread-canvas">
-      <img class="bg-img" src="{img_uri('v3_s04_telescope_cap.jpg')}"/>
-      {speech_bubble("…not a cloud in sight.", "agent", x_in=9.55, y_in=2.55, max_w_in=3.65, tail="down-center", font_pt=19.5, tail_x_in=11.15)}
-      {page_folios(8, 9)}
-    </div>"""
-
-
-def spread_05() -> str:
-    """Pages 10–11: Entry 02 Setup — Hot-Air Balloon Basket ('I went with a lighter alternative.')"""
+    """Pages 8–9: Entry 02 Setup — Hot-Air Balloon Basket ('I went with a lighter alternative.')"""
     return f"""
     <div class="spread-canvas">
       <img class="bg-img" src="{img_uri('v3_s05_balloon_setup.jpg')}"/>
@@ -303,43 +292,43 @@ def spread_05() -> str:
       {speech_bubble("Under budget and\nready to fly?", "human", x_in=4.85, y_in=2.65, max_w_in=3.05, tail="down-center", font_pt=19.5, align="center", tail_x_in=6.15)}
       {speech_bubble("Lines are secure.", "agent", x_in=10.40, y_in=1.95, max_w_in=3.15, tail="none", font_pt=19.5)}
       {speech_bubble("I went with a\nlighter alternative.", "agent", x_in=10.40, y_in=3.10, max_w_in=3.60, tail="down-left", font_pt=19.5, align="center", tail_x_in=11.45)}
+      {page_folios(8, 9)}
+    </div>"""
+
+
+def spread_05() -> str:
+    """Pages 10–11: Entry 02 Reveal — Single Tiny Helium Party Balloon ('Same basic concept.')"""
+    return f"""
+    <div class="spread-canvas">
+      <img class="bg-img" src="{img_uri('v3_s06_balloon_reveal.jpg')}"/>
+      {speech_bubble("Same basic concept.", "agent", x_in=9.85, y_in=3.15, max_w_in=3.45, tail="down-center", font_pt=19.5, tail_x_in=11.45)}
       {page_folios(10, 11)}
     </div>"""
 
 
 def spread_06() -> str:
-    """Pages 12–13: Entry 02 Reveal — Single Tiny Helium Party Balloon ('Same basic concept.')"""
-    return f"""
-    <div class="spread-canvas">
-      <img class="bg-img" src="{img_uri('v3_s06_balloon_reveal.jpg')}"/>
-      {speech_bubble("Same basic concept.", "agent", x_in=9.85, y_in=3.15, max_w_in=3.45, tail="down-center", font_pt=19.5, tail_x_in=11.45)}
-      {page_folios(12, 13)}
-    </div>"""
-
-
-def spread_07() -> str:
-    """Pages 14–15: Entry 03 Setup — Charming Cottage Front ('To keep things simple, I stuck to the essentials.')"""
+    """Pages 12–13: Entry 03 Setup — Charming Cottage Front ('To keep things simple, I stuck to the essentials.')"""
     return f"""
     <div class="spread-canvas">
       <img class="bg-img" src="{img_uri('v3_s07_cottage_front.jpg')}"/>
       {entry_folio("03")}
       {speech_bubble("Glad I said\nnothing fancy.", "human", x_in=5.00, y_in=2.70, max_w_in=2.60, tail="down-center", font_pt=19.5, align="center", tail_x_in=6.15)}
       {speech_bubble("To keep things simple,\nI stuck to the essentials.", "agent", x_in=10.40, y_in=3.05, max_w_in=4.15, tail="down-center", font_pt=19.5, align="center", tail_x_in=12.25)}
+      {page_folios(12, 13)}
+    </div>"""
+
+
+def spread_07() -> str:
+    """Pages 14–15: Entry 03 Reveal — 2D Cottage Cutout & Golden Prop-Stick (0 words!)"""
+    return f"""
+    <div class="spread-canvas">
+      <img class="bg-img" src="{img_uri('v3_s08_cottage_cutout.jpg')}"/>
       {page_folios(14, 15)}
     </div>"""
 
 
 def spread_08() -> str:
-    """Pages 16–17: Entry 03 Reveal — 2D Cottage Cutout & Golden Prop-Stick (0 words!)"""
-    return f"""
-    <div class="spread-canvas">
-      <img class="bg-img" src="{img_uri('v3_s08_cottage_cutout.jpg')}"/>
-      {page_folios(16, 17)}
-    </div>"""
-
-
-def spread_09() -> str:
-    """Pages 18–19: Entry 04 Setup — Classical Marble Bust Rear ('I filled in a few gaps…')"""
+    """Pages 16–17: Entry 04 Setup — Classical Marble Bust Rear ('I filled in a few gaps…')"""
     return f"""
     <div class="spread-canvas">
       <img class="bg-img" src="{img_uri('v3_s09_bust_back.jpg')}"/>
@@ -347,22 +336,22 @@ def spread_09() -> str:
       {speech_bubble("You restored it\nwithout a reference?", "human", x_in=4.72, y_in=2.90, max_w_in=3.35, tail="down-center", font_pt=19.5, align="center", tail_x_in=6.15)}
       {speech_bubble("Polished and sealed.", "agent", x_in=10.25, y_in=2.25, max_w_in=3.45, tail="none", font_pt=19.5)}
       {speech_bubble("I filled in a few gaps…", "agent", x_in=10.25, y_in=3.45, max_w_in=3.85, tail="down-left", font_pt=19.5, tail_x_in=11.55)}
+      {page_folios(16, 17)}
+    </div>"""
+
+
+def spread_09() -> str:
+    """Pages 18–19: Entry 04 Reveal — Classical Bust with Golden Sticky Note ('…from context.')"""
+    return f"""
+    <div class="spread-canvas">
+      <img class="bg-img" src="{img_uri('v3_s10_bust_front.jpg')}"/>
+      {speech_bubble("…from context.", "agent", x_in=10.15, y_in=3.45, max_w_in=2.95, tail="down-center", font_pt=19.5, tail_x_in=11.55)}
       {page_folios(18, 19)}
     </div>"""
 
 
 def spread_10() -> str:
-    """Pages 20–21: Entry 04 Reveal — Classical Bust with Golden Sticky Note ('…from context.')"""
-    return f"""
-    <div class="spread-canvas">
-      <img class="bg-img" src="{img_uri('v3_s10_bust_front.jpg')}"/>
-      {speech_bubble("…from context.", "agent", x_in=10.15, y_in=3.45, max_w_in=2.95, tail="down-center", font_pt=19.5, tail_x_in=11.55)}
-      {page_folios(20, 21)}
-    </div>"""
-
-
-def spread_11() -> str:
-    """Pages 22–23: Entry 05 Setup — Canyon Bridge ('I’ll leave the final step to you.')"""
+    """Pages 20–21: Entry 05 Setup — Canyon Bridge ('I’ll leave the final step to you.')"""
     return f"""
     <div class="spread-canvas">
       <img class="bg-img" src="{img_uri('v3_s11_bridge_setup.jpg')}"/>
@@ -370,21 +359,21 @@ def spread_11() -> str:
       {speech_bubble("Can we cross?", "human", x_in=4.70, y_in=2.35, max_w_in=2.65, tail="down-center", font_pt=19.5, tail_x_in=6.05)}
       {speech_bubble("Anchored and level.", "agent", x_in=11.75, y_in=1.10, max_w_in=3.35, tail="none", font_pt=19.5)}
       {speech_bubble("I’ll leave the final\nstep to you.", "agent", x_in=11.75, y_in=2.25, max_w_in=3.45, tail="down-center", font_pt=19.5, align="center", tail_x_in=13.35)}
+      {page_folios(20, 21)}
+    </div>"""
+
+
+def spread_11() -> str:
+    """Pages 22–23: Entry 05 Reveal — Giant Canyon Abyss & Tiny Offered Golden Plank (0 words!)"""
+    return f"""
+    <div class="spread-canvas">
+      <img class="bg-img" src="{img_uri('v3_s12_bridge_reveal.jpg')}"/>
       {page_folios(22, 23)}
     </div>"""
 
 
 def spread_12() -> str:
-    """Pages 24–25: Entry 05 Reveal — Giant Canyon Abyss & Tiny Offered Golden Plank (0 words!)"""
-    return f"""
-    <div class="spread-canvas">
-      <img class="bg-img" src="{img_uri('v3_s12_bridge_reveal.jpg')}"/>
-      {page_folios(24, 25)}
-    </div>"""
-
-
-def spread_13() -> str:
-    """Pages 26–27: Entry 06 Climax Setup — Colossal Vault Door"""
+    """Pages 24–25: Entry 06 Climax Setup — Colossal Vault Door"""
     return f"""
     <div class="spread-canvas">
       <img class="bg-img" src="{img_uri('v2_s13_vault_setup.jpg')}"/>
@@ -392,34 +381,34 @@ def spread_13() -> str:
       {speech_bubble("Completely\nsecure?", "human", x_in=5.95, y_in=3.55, max_w_in=2.30, tail="down-center", font_pt=18.5, align="center")}
       {speech_bubble("Every lock tested.", "agent", x_in=11.00, y_in=2.35, max_w_in=3.35, tail="none", font_pt=19.5)}
       {speech_bubble("The stronger test would be…", "agent", x_in=11.00, y_in=3.55, max_w_in=4.55, tail="down-left", font_pt=19.5, tail_x_in=11.83)}
+      {page_folios(24, 25)}
+    </div>"""
+
+
+def spread_13() -> str:
+    """Pages 26–27: Entry 06 Climax Reveal — Fortress FIRST, Side Screen Door & Stray Dog w/ Tennis Ball SECOND!"""
+    return f"""
+    <div class="spread-canvas">
+      <img class="bg-img" src="{img_uri('v4_s14_vault_reveal.jpg')}"/>
+      {speech_bubble("…seeing if anything gets in.", "agent", x_in=11.82, y_in=3.45, max_w_in=4.45, tail="down-right", font_pt=19.5, tail_x_in=14.12)}
       {page_folios(26, 27)}
     </div>"""
 
 
 def spread_14() -> str:
-    """Pages 28–29: Entry 06 Climax Reveal — Fortress FIRST, Side Screen Door & Stray Dog w/ Tennis Ball SECOND!"""
-    return f"""
-    <div class="spread-canvas">
-      <img class="bg-img" src="{img_uri('v4_s14_vault_reveal.jpg')}"/>
-      {speech_bubble("…seeing if anything gets in.", "agent", x_in=11.82, y_in=3.45, max_w_in=4.45, tail="down-right", font_pt=19.5, tail_x_in=14.12)}
-      {page_folios(28, 29)}
-    </div>"""
-
-
-def spread_15() -> str:
-    """Pages 30–31: Closing Coda — Human Walks Out; Dog Offers Dropped Tennis Ball Under Level Gaze"""
+    """Pages 28–29: Closing Coda — Human Walks Out; Dog Offers Dropped Tennis Ball Under Level Gaze"""
     return f"""
     <div class="spread-canvas">
       <img class="bg-img" src="{img_uri('v4_s15_dog_ball_coda.jpg')}"/>
       {speech_bubble("Let me know if you\nneed anything else.", "agent", x_in=11.72, y_in=3.05, max_w_in=3.95, tail="down-center", font_pt=19.5, align="center", tail_x_in=13.47)}
-      {page_folios(30, 31)}
+      {page_folios(28, 29)}
     </div>"""
 
 
 ALL_SPREADS = [
     spread_01, spread_02, spread_03, spread_04, spread_05,
     spread_06, spread_07, spread_08, spread_09, spread_10,
-    spread_11, spread_12, spread_13, spread_14, spread_15,
+    spread_11, spread_12, spread_13, spread_14,
 ]
 
 
@@ -817,16 +806,16 @@ def build_html(mode: str) -> str:
         blocks.append(f'<section class="reader-single">{page_1_half_title_inner()}</section>')
         for fn in ALL_SPREADS:
             blocks.append(f'<section class="reader-spread">{fn()}</section>')
-        blocks.append(f'<section class="reader-single">{page_32_colophon_inner()}</section>')
+        blocks.append(f'<section class="reader-single">{page_30_colophon_inner()}</section>')
         blocks.append(f'<section class="reader-single">{back_cover_inner()}</section>')
     elif mode == "lulu":
-        # Strictly 32 single pages @ 8.75"x8.75" full bleed
+        # Strictly 30 single pages @ 8.75"x8.75" full bleed
         blocks.append(f'<section class="lulu-page">{page_1_half_title_inner()}</section>')
         for fn in ALL_SPREADS:
             sp = fn()
             blocks.append(f'<section class="lulu-page lulu-left">{sp}</section>')
             blocks.append(f'<section class="lulu-page lulu-right">{sp}</section>')
-        blocks.append(f'<section class="lulu-page">{page_32_colophon_inner()}</section>')
+        blocks.append(f'<section class="lulu-page">{page_30_colophon_inner()}</section>')
     elif mode == "cover":
         # Official Lulu 8.5"x8.5" 32-page Hardcover Casewrap (19.00" x 10.25", 0.625" wrap, 0.25" spine)
         blocks.append(

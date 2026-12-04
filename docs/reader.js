@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  // 19 stops in Spread Mode (exact match to Polite_Confessions_Reader_Spreads.pdf)
+  // 18 stops in Spread Mode (exact match to Polite_Confessions_Reader_Spreads.pdf)
   const SPREADS = [
     {
       src: 'assets/book/spreads/s00.webp',
@@ -30,126 +30,118 @@
     {
       src: 'assets/book/spreads/s03.webp',
       thumb: 'assets/book/thumbs/t03.webp',
-      short: 'Intro',
-      label: 'Spread 2 · Pages 4–5',
-      panoramic: true,
-      caption: 'Spread 2 — “Everything okay?” / “Great question!” as ochre paint pools quietly around the Agent’s shoes.'
-    },
-    {
-      src: 'assets/book/spreads/s04.webp',
-      thumb: 'assets/book/thumbs/t04.webp',
       short: '01 · Scope',
-      label: '01 · Pages 6–7',
+      label: '01 · Pages 4–5',
       panoramic: true,
       caption: 'Entry 01 (Setup) — “Any storms ahead?” / “From what I can see…” as the Agent peers intently through a telescope.'
     },
     {
-      src: 'assets/book/spreads/s05.webp',
-      thumb: 'assets/book/thumbs/t05.webp',
+      src: 'assets/book/spreads/s04.webp',
+      thumb: 'assets/book/thumbs/t04.webp',
       short: '01 · Cap',
-      label: '01 · Pages 8–9',
+      label: '01 · Pages 6–7',
       panoramic: true,
       caption: 'Entry 01 (Reveal) — Pulled back to reveal a snug ochre-gold lens cap still fastened over the front of the telescope: “…not a cloud in sight.”'
     },
     {
-      src: 'assets/book/spreads/s06.webp',
-      thumb: 'assets/book/thumbs/t06.webp',
+      src: 'assets/book/spreads/s05.webp',
+      thumb: 'assets/book/thumbs/t05.webp',
       short: '02 · Basket',
-      label: '02 · Pages 10–11',
+      label: '02 · Pages 8–9',
       panoramic: true,
       caption: 'Entry 02 (Setup) — “Under budget and ready to fly?” beside a wicker balloon basket with four straight ropes rising off the page / “Lines are secure. I went with a lighter alternative.”'
     },
     {
-      src: 'assets/book/spreads/s07.webp',
-      thumb: 'assets/book/thumbs/t07.webp',
+      src: 'assets/book/spreads/s06.webp',
+      thumb: 'assets/book/thumbs/t06.webp',
       short: '02 · Balloon',
-      label: '02 · Pages 12–13',
+      label: '02 · Pages 10–11',
       panoramic: true,
       caption: 'Entry 02 (Reveal) — Camera lifted to show all four ropes converging on a single tiny ochre-gold party balloon: “Same basic concept.”'
     },
     {
-      src: 'assets/book/spreads/s08.webp',
-      thumb: 'assets/book/thumbs/t08.webp',
+      src: 'assets/book/spreads/s07.webp',
+      thumb: 'assets/book/thumbs/t07.webp',
       short: '03 · House',
-      label: '03 · Pages 14–15',
+      label: '03 · Pages 12–13',
       panoramic: true,
       caption: 'Entry 03 (Setup) — “Glad I said nothing fancy.” beside a charming finished cottage front / “To keep things simple, I stuck to the essentials.”'
     },
     {
-      src: 'assets/book/spreads/s09.webp',
-      thumb: 'assets/book/thumbs/t09.webp',
+      src: 'assets/book/spreads/s08.webp',
+      thumb: 'assets/book/thumbs/t08.webp',
       short: '03 · Cutout',
-      label: '03 · Pages 16–17',
+      label: '03 · Pages 14–15',
       panoramic: true,
       caption: 'Entry 03 (Reveal) — Wordless rear walk-around revealing the house is a wafer-thin flat facade held upright by one diagonal ochre-gold wooden strut.'
     },
     {
-      src: 'assets/book/spreads/s10.webp',
-      thumb: 'assets/book/thumbs/t10.webp',
+      src: 'assets/book/spreads/s09.webp',
+      thumb: 'assets/book/thumbs/t09.webp',
       short: '04 · Bust',
-      label: '04 · Pages 18–19',
+      label: '04 · Pages 16–17',
       panoramic: true,
       caption: 'Entry 04 (Setup) — “You restored it without a reference?” behind a classical marble bust on a pedestal / “Polished and sealed. I filled in a few gaps…”'
     },
     {
-      src: 'assets/book/spreads/s11.webp',
-      thumb: 'assets/book/thumbs/t11.webp',
+      src: 'assets/book/spreads/s10.webp',
+      thumb: 'assets/book/thumbs/t10.webp',
       short: '04 · Note',
-      label: '04 · Pages 20–21',
+      label: '04 · Pages 18–19',
       panoramic: true,
       caption: 'Entry 04 (Reveal) — Front view of the marble bust revealing a blank face covered by a single slightly askew ochre-gold sticky note with a tiny smiley face: “…from context.”'
     },
     {
-      src: 'assets/book/spreads/s12.webp',
-      thumb: 'assets/book/thumbs/t12.webp',
+      src: 'assets/book/spreads/s11.webp',
+      thumb: 'assets/book/thumbs/t11.webp',
       short: '05 · Bridge',
-      label: '05 · Pages 22–23',
+      label: '05 · Pages 20–21',
       panoramic: true,
       caption: 'Entry 05 (Setup) — “Can we cross?” on a clean level bridge extending off the right edge / “Anchored and level. I’ll leave the final step to you.”'
     },
     {
-      src: 'assets/book/spreads/s13.webp',
-      thumb: 'assets/book/thumbs/t13.webp',
+      src: 'assets/book/spreads/s12.webp',
+      thumb: 'assets/book/thumbs/t12.webp',
       short: '05 · Plank',
-      label: '05 · Pages 24–25',
+      label: '05 · Pages 22–23',
       panoramic: true,
       caption: 'Entry 05 (Reveal) — Wordless wide pullback revealing the bridge ends halfway across a vast chasm while the Agent politely holds out one comically short ochre-gold plank.'
     },
     {
-      src: 'assets/book/spreads/s14.webp',
-      thumb: 'assets/book/thumbs/t14.webp',
+      src: 'assets/book/spreads/s13.webp',
+      thumb: 'assets/book/thumbs/t13.webp',
       short: '06 · Vault',
-      label: '06 · Pages 26–27',
+      label: '06 · Pages 24–25',
       panoramic: true,
       caption: 'Entry 06 (Setup) — “Completely secure?” / “Every lock tested. The stronger test would be…”'
     },
     {
-      src: 'assets/book/spreads/s15.webp',
-      thumb: 'assets/book/thumbs/t15.webp',
+      src: 'assets/book/spreads/s14.webp',
+      thumb: 'assets/book/thumbs/t14.webp',
       short: '06 · Door',
-      label: '06 · Pages 28–29',
+      label: '06 · Pages 26–27',
       panoramic: true,
       caption: 'Entry 06 (Reveal) — Wide view of the colossal vault with a propped-open side screen door and a stray golden dog trotting inside carrying a tennis ball: “…seeing if anything gets in.”'
     },
     {
+      src: 'assets/book/spreads/s15.webp',
+      thumb: 'assets/book/thumbs/t15.webp',
+      short: 'Closing',
+      label: 'Closing · Pages 28–29',
+      panoramic: true,
+      caption: 'Closing Spread — The Human walks calmly off left with their coffee mug while the golden dog sits eagerly at the Agent’s shoes with its dropped tennis ball as the Agent stares levelly over its head: “Let me know if you need anything else.”'
+    },
+    {
       src: 'assets/book/spreads/s16.webp',
       thumb: 'assets/book/thumbs/t16.webp',
-      short: 'Closing',
-      label: 'Spread 15 · Pages 30–31',
-      panoramic: true,
-      caption: 'Spread 15 — The Human walks calmly off left with their coffee mug while the golden dog sits eagerly at the Agent’s shoes with its dropped tennis ball as the Agent stares levelly over its head: “Let me know if you need anything else.”'
+      short: 'Colophon',
+      label: 'Colophon · Page 30',
+      panoramic: false,
+      caption: 'Page 30 — Quiet Colophon: Polite Confessions, Derek Bredensteiner.'
     },
     {
       src: 'assets/book/spreads/s17.webp',
       thumb: 'assets/book/thumbs/t17.webp',
-      short: 'Colophon',
-      label: 'Colophon · Page 32',
-      panoramic: false,
-      caption: 'Page 32 — Quiet Colophon: Polite Confessions, Derek Bredensteiner.'
-    },
-    {
-      src: 'assets/book/spreads/s18.webp',
-      thumb: 'assets/book/thumbs/t18.webp',
       short: 'Back',
       label: 'Back Cover',
       panoramic: false,
@@ -157,14 +149,14 @@
     }
   ];
 
-  // 34 trimmed 8.5"x8.5" square stops in Single-Page Mode (Cover + pp. 1–32 + Back)
-  const SINGLE_PAGES = Array.from({ length: 34 }, (_, idx) => {
+  // 32 trimmed 8.5"x8.5" square stops in Single-Page Mode (Cover + pp. 1–30 + Back)
+  const SINGLE_PAGES = Array.from({ length: 32 }, (_, idx) => {
     const spreadIdx = pageToSpread(idx);
-    let label = `Page ${idx} of 32`;
+    let label = `Page ${idx} of 30`;
     if (idx === 0) label = 'Front Cover';
     else if (idx === 1) label = 'Page 1 · Half-Title';
-    else if (idx === 32) label = 'Page 32 · Colophon';
-    else if (idx === 33) label = 'Back Cover';
+    else if (idx === 30) label = 'Page 30 · Colophon';
+    else if (idx === 31) label = 'Back Cover';
     return {
       src: `assets/book/pages/p${String(idx).padStart(2, '0')}.webp`,
       label,
@@ -175,13 +167,13 @@
 
   function spreadToPage(sIdx) {
     if (sIdx <= 1) return sIdx;
-    if (sIdx >= 17) return sIdx + 15;
+    if (sIdx >= 16) return sIdx + 14;
     return (sIdx - 1) * 2;
   }
 
   function pageToSpread(pIdx) {
     if (pIdx <= 1) return pIdx;
-    if (pIdx >= 32) return pIdx - 15;
+    if (pIdx >= 30) return pIdx - 14;
     return Math.floor(pIdx / 2) + 1;
   }
 
