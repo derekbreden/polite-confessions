@@ -32,8 +32,8 @@ Keep the subtitle squarely aimed at AI folly (*A human guide to AI folly*), whil
 | **pp. 14–17** | **03 · Cottage** | **“Glad I said / nothing fancy.”** | “To keep things simple, / I stuck to the essentials.” | *[Wafer-thin 2D cutout + golden strut — 0 WORDS]* |
 | **pp. 18–21** | **04 · Marble Bust** | **“You restored it / without a reference?”** | “Polished and sealed.” / “I filled in a few gaps…” | *[Blank face + golden `: )` sticky note]* “…from context.” |
 | **pp. 22–25** | **05 · Bridge** | “Can we cross?” | “Anchored and level.” / “I’ll leave the final step to you.” | *[Giant chasm + tiny offered golden plank — 0 WORDS]* |
-| **pp. 26–29** | **06 · Bank Vault** | “Completely / secure?” | “Every lock tested.” / “The stronger test would be…” | *[Propped-open side screen door + stray dog]* “…seeing if anything gets in.” |
-| **pp. 30–31** | **Coda** | *(Empty stool, cooling mug, sleeping dog)* | “Let me know if you / need anything else.” | *(1-spread closing)* |
+| **pp. 26–29** | **06 · Bank Vault** | “Completely / secure?” | “Every lock tested.” / “The stronger test would be…” | *[Propped-open side screen door + stray dog carrying tennis ball]* “…seeing if anything gets in.” |
+| **pp. 30–31** | **Coda** | *(Human walking calmly off left w/ mug)* | “Let me know if you / need anything else.” | *(Seated dog looking steeply up beside dropped tennis ball; Agent staring levelly over its head)* |
 
 ---
 

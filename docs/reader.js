@@ -129,7 +129,7 @@
       short: '06 · Door',
       label: '06 · Pages 28–29',
       panoramic: true,
-      caption: 'Entry 06 (Reveal) — Wide view of the colossal vault with a propped-open side screen door and a stray dog trotting inside: “…seeing if anything gets in.”'
+      caption: 'Entry 06 (Reveal) — Wide view of the colossal vault with a propped-open side screen door and a stray golden dog trotting inside carrying a tennis ball: “…seeing if anything gets in.”'
     },
     {
       src: 'assets/book/spreads/s16.webp',
@@ -137,7 +137,7 @@
       short: 'Closing',
       label: 'Spread 15 · Pages 30–31',
       panoramic: true,
-      caption: 'Spread 15 — An empty stool with a cooling coffee mug, a sleeping golden dog, and the lone Agent: “Let me know if you need anything else.”'
+      caption: 'Spread 15 — The Human walks calmly off left with their coffee mug while the golden dog sits eagerly at the Agent’s shoes with its dropped tennis ball as the Agent stares levelly over its head: “Let me know if you need anything else.”'
     },
     {
       src: 'assets/book/spreads/s17.webp',

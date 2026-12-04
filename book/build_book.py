@@ -397,21 +397,21 @@ def spread_13() -> str:
 
 
 def spread_14() -> str:
-    """Pages 28–29: Entry 06 Climax Reveal — Fortress FIRST, Side Screen Door & Stray Dog SECOND!"""
+    """Pages 28–29: Entry 06 Climax Reveal — Fortress FIRST, Side Screen Door & Stray Dog w/ Tennis Ball SECOND!"""
     return f"""
     <div class="spread-canvas">
-      <img class="bg-img" src="{img_uri('v2_s14_vault_reveal.jpg')}"/>
+      <img class="bg-img" src="{img_uri('v4_s14_vault_reveal.jpg')}"/>
       {speech_bubble("…seeing if anything gets in.", "agent", x_in=11.82, y_in=3.45, max_w_in=4.45, tail="down-right", font_pt=19.5, tail_x_in=14.12)}
       {page_folios(28, 29)}
     </div>"""
 
 
 def spread_15() -> str:
-    """Pages 30–31: Quiet Closing — The Empty Room"""
+    """Pages 30–31: Closing Coda — Human Walks Out; Dog Offers Dropped Tennis Ball Under Level Gaze"""
     return f"""
     <div class="spread-canvas">
-      <img class="bg-img" src="{img_uri('v2_s15_empty_room.jpg')}"/>
-      {speech_bubble("Let me know if you\nneed anything else.", "agent", x_in=11.30, y_in=2.85, max_w_in=3.95, tail="down-right", font_pt=19.5, align="center", tail_x_in=13.82)}
+      <img class="bg-img" src="{img_uri('v4_s15_dog_ball_coda.jpg')}"/>
+      {speech_bubble("Let me know if you\nneed anything else.", "agent", x_in=11.72, y_in=3.05, max_w_in=3.95, tail="down-center", font_pt=19.5, align="center", tail_x_in=13.47)}
       {page_folios(30, 31)}
     </div>"""
 

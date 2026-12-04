@@ -323,12 +323,12 @@ def main():
     prep_edge_bleed_bridge("v3_s11_bridge_setup.jpg", shift_x=0)
     prep_edge_bleed_bridge("v3_s12_bridge_reveal.jpg", shift_x=42)
 
-    # Locked Entry 06 Climax (Spreads 13–14 — Bank Vault & Side Screen Door)
+    # Entry 06 Climax (Spreads 13–14 — Bank Vault & Side Screen Door w/ Planted Tennis Ball)
     prep_vault_setup("v2_s13_vault_setup.jpg")
-    prep_centered_spread("v2_s14_vault_reveal.jpg", target_ground_y=1555, scale_h=1600, extend_ground_edges=True, ground_sample_x_ratio=0.71, shift_x=40)
+    prep_centered_spread("v4_s14_vault_reveal.jpg", target_ground_y=1555, scale_h=1600, extend_ground_edges=True, ground_sample_x_ratio=0.71, shift_x=40)
 
-    # Locked Coda (Spread 15 — The Empty Room)
-    prep_centered_spread("v2_s15_empty_room.jpg", target_ground_y=1525, scale_h=1600, extend_ground_edges=False)
+    # Coda (Spread 15 — Walkout & Dog-Ball Standoff)
+    prep_centered_spread("v4_s15_dog_ball_coda.jpg", target_ground_y=1530, scale_h=1380, extend_ground_edges=True)
 
 
 if __name__ == "__main__":
