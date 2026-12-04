@@ -433,6 +433,10 @@ def base_css(mode: str) -> str:
         @page single { size: 8.5in 8.5in; margin: 0; }
         @page spread { size: 17in 8.5in; margin: 0; }
         """
+    elif mode == "cover":
+        page_rules = """
+        @page coverwrap { size: 19in 10.25in; margin: 0; }
+        """
     else:
         page_rules = """
         @page single { size: 8.75in 8.75in; margin: 0; }
@@ -472,6 +476,24 @@ def base_css(mode: str) -> str:
       background: #FAF6EE;
       color: #141413;
       -webkit-font-smoothing: antialiased;
+    }}
+
+    /* Lulu Press Official 8.5"x8.5" 32-page Hardcover Casewrap (19.00" x 10.25") */
+    .lulu-casewrap {{
+      page: coverwrap;
+      width: 19.0in; height: 10.25in;
+      position: relative; overflow: hidden;
+      background: #FAF6EE;
+    }}
+    .cw-back {{
+      position: absolute;
+      left: 0.625in; top: 0.75in;
+      width: 8.75in; height: 8.75in;
+    }}
+    .cw-front {{
+      position: absolute;
+      left: 9.625in; top: 0.75in;
+      width: 8.75in; height: 8.75in;
     }}
 
     /* Viewport containers */
@@ -806,8 +828,13 @@ def build_html(mode: str) -> str:
             blocks.append(f'<section class="lulu-page lulu-right">{sp}</section>')
         blocks.append(f'<section class="lulu-page">{page_32_colophon_inner()}</section>')
     elif mode == "cover":
-        blocks.append(f'<section class="lulu-page">{front_cover_inner()}</section>')
-        blocks.append(f'<section class="lulu-page">{back_cover_inner()}</section>')
+        # Official Lulu 8.5"x8.5" 32-page Hardcover Casewrap (19.00" x 10.25", 0.625" wrap, 0.25" spine)
+        blocks.append(
+            f'<section class="lulu-casewrap">'
+            f'<div class="cw-back">{back_cover_inner()}</div>'
+            f'<div class="cw-front">{front_cover_inner()}</div>'
+            f'</section>'
+        )
     else:
         raise ValueError(mode)
 

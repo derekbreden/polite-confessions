@@ -658,23 +658,86 @@ button, input { font: inherit; }
 /* ===== Downloads ===== */
 .downloads-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: 22px;
 }
 .download-card {
   background: var(--paper-card);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
-  padding: 24px;
+  padding: 26px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 14px;
+  gap: 18px;
   box-shadow: var(--shadow-soft);
 }
 .download-card-featured {
   border-color: var(--red);
   border-width: 1.5px;
+}
+.download-card-pair {
+  gap: 16px;
+}
+.lulu-pair {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.lulu-pair-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--paper-warm);
+  border: 1px solid var(--border);
+}
+.lulu-pair-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.lulu-step {
+  flex: 0 0 auto;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.lulu-pair-title {
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--ink);
+  line-height: 1.25;
+}
+.lulu-pair-specs {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--ink-muted);
+  margin-top: 2px;
+}
+.btn-compact {
+  flex: 0 0 auto;
+  padding: 8px 14px;
+  font-size: 0.84rem;
+  white-space: nowrap;
+}
+@media (max-width: 560px) {
+  .lulu-pair-item {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .btn-compact { width: 100%; }
 }
 .download-badge {
   display: inline-block;

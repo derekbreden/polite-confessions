@@ -26,8 +26,8 @@ Bookended by **“Great question!”** (Spread 2) and **“Let me know if you ne
 | File | Spec | Purpose |
 |---|---|---|
 | `Polite_Confessions_Reader_Spreads.pdf` | 19 pages (`8.5"×8.5"` covers/half-title/colophon + 15 facing `17"×8.5"` spreads) | Screen reading & sharing |
-| `Polite_Confessions_Lulu_Interior.pdf` | 32 single pages @ `8.75"×8.75"` (`0.125"` bleed all 4 sides, zero crop marks) | Lulu Press POD Hardcover / Paperback interior |
-| `Polite_Confessions_Cover.pdf` | 2 single pages @ `8.75"×8.75"` full bleed (barcode safe box reserved) | Lulu Cover Template assembly |
+| `Polite_Confessions_Lulu_Interior.pdf` | 32 single pages @ `8.75"×8.75"` (`0.125"` bleed all 4 sides, zero crop marks) | Lulu Press Hardcover Casewrap interior (upload with Cover PDF) |
+| `Polite_Confessions_Cover.pdf` | 1-page `19.00"×10.25"` full-wrap Casewrap cover (`0.625"` wrap, `0.25"` spine, barcode zone clear) | Lulu Press Hardcover Casewrap direct-upload cover (upload with Interior PDF) |
 
 ---
 
