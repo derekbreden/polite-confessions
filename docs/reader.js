@@ -25,7 +25,7 @@
       short: 'Title',
       label: 'Spread 1 · Pages 2–3',
       panoramic: true,
-      caption: 'Spread 1 — Dedication (“For everyone who heard Almost done and poured another cup of coffee”) and Full Title Page.'
+      caption: 'Spread 1 — Dedication (“For everyone who said You get the idea and poured another cup of coffee.”) and Full Title Page.'
     },
     {
       src: 'assets/book/spreads/s03.webp',
@@ -57,7 +57,7 @@
       short: '02 · Basket',
       label: '02 · Pages 10–11',
       panoramic: true,
-      caption: 'Entry 02 (Setup) — “All set for takeoff?” beside a wicker balloon basket with four straight ropes rising off the page / “Lines are secure. I went with a lighter alternative.”'
+      caption: 'Entry 02 (Setup) — “Under budget and ready to fly?” beside a wicker balloon basket with four straight ropes rising off the page / “Lines are secure. I went with a lighter alternative.”'
     },
     {
       src: 'assets/book/spreads/s07.webp',
@@ -73,7 +73,7 @@
       short: '03 · House',
       label: '03 · Pages 14–15',
       panoramic: true,
-      caption: 'Entry 03 (Setup) — “Finished the house?” beside a charming finished cottage front / “To keep things simple, I stuck to the essentials.”'
+      caption: 'Entry 03 (Setup) — “Glad I said nothing fancy.” beside a charming finished cottage front / “To keep things simple, I stuck to the essentials.”'
     },
     {
       src: 'assets/book/spreads/s09.webp',
@@ -89,7 +89,7 @@
       short: '04 · Bust',
       label: '04 · Pages 18–19',
       panoramic: true,
-      caption: 'Entry 04 (Setup) — “How’s the restoration?” behind a classical marble bust on a pedestal / “Polished and sealed. I filled in a few gaps…”'
+      caption: 'Entry 04 (Setup) — “You restored it without a reference?” behind a classical marble bust on a pedestal / “Polished and sealed. I filled in a few gaps…”'
     },
     {
       src: 'assets/book/spreads/s11.webp',

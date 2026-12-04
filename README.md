@@ -11,9 +11,9 @@ A minimalist 32-page (`8.5" × 8.5"`) illustrated coffee-table picture book of s
 Six cross-model polite confessions, each staged across two panoramic spreads (Reassuring Setup → Turn the Page → Camera-Rotation Reveal):
 
 1. **“From what I can see…”** → **“…not a cloud in sight.”** — Peering diligently through a telescope with a snug ochre-gold lens cap still fastened over the front.
-2. **“I went with a lighter alternative.”** → **“Same basic concept.”** — Four taut basket ropes converging onto a single tiny ochre-gold party balloon.
-3. **“To keep things simple, I stuck to the essentials.”** — A charming finished cottage front that turns out to be a wafer-thin 2D cutout propped up by one wooden strut.
-4. **“I filled in a few gaps…”** → **“…from context.”** — A classical marble bust viewed from behind, hiding a blank front face wearing one slightly askew `: )` sticky note.
+2. **“I went with a lighter alternative.”** → **“Same basic concept.”** — Asked *“Under budget and ready to fly?”*, four taut basket ropes converge onto a single tiny ochre-gold party balloon.
+3. **“To keep things simple, I stuck to the essentials.”** — Admiring *“Glad I said nothing fancy.”*, a charming cottage front turns out to be a wafer-thin 2D cutout propped up by one wooden strut.
+4. **“I filled in a few gaps…”** → **“…from context.”** — Asked *“You restored it without a reference?”*, a classical marble bust hides a blank front face wearing one askew `: )` sticky note.
 5. **“I’ll leave the final step to you.”** — A level bridge ending halfway across a vast canyon while the Agent politely offers one comically short wooden plank.
 6. **“The stronger test would be…”** → **“…seeing if anything gets in.”** — A colossal bolted steel bank vault with a propped-open side screen door and a stray dog trotting inside.
 

@@ -242,7 +242,7 @@ def spread_01() -> str:
     <div class="spread-canvas spread-title">
       <div class="half-left">
         <div class="dedication-block">
-          <div class="ded-line">For everyone who heard “Almost done”</div>
+          <div class="ded-line">For everyone who said “You get the idea”</div>
           <div class="ded-line">and poured another cup of coffee.</div>
         </div>
         <div class="imprint-block">
@@ -300,7 +300,7 @@ def spread_05() -> str:
     <div class="spread-canvas">
       <img class="bg-img" src="{img_uri('v3_s05_balloon_setup.jpg')}"/>
       {entry_folio("02")}
-      {speech_bubble("All set for takeoff?", "human", x_in=4.75, y_in=2.95, max_w_in=3.15, tail="down-center", font_pt=19.5, tail_x_in=6.15)}
+      {speech_bubble("Under budget and\nready to fly?", "human", x_in=4.85, y_in=2.65, max_w_in=3.05, tail="down-center", font_pt=19.5, align="center", tail_x_in=6.15)}
       {speech_bubble("Lines are secure.", "agent", x_in=10.40, y_in=1.95, max_w_in=3.15, tail="none", font_pt=19.5)}
       {speech_bubble("I went with a\nlighter alternative.", "agent", x_in=10.40, y_in=3.10, max_w_in=3.60, tail="down-left", font_pt=19.5, align="center", tail_x_in=11.45)}
       {page_folios(10, 11)}
@@ -323,7 +323,7 @@ def spread_07() -> str:
     <div class="spread-canvas">
       <img class="bg-img" src="{img_uri('v3_s07_cottage_front.jpg')}"/>
       {entry_folio("03")}
-      {speech_bubble("Finished the house?", "human", x_in=4.65, y_in=2.95, max_w_in=3.20, tail="down-center", font_pt=19.5, tail_x_in=6.15)}
+      {speech_bubble("Glad I said\nnothing fancy.", "human", x_in=5.00, y_in=2.70, max_w_in=2.60, tail="down-center", font_pt=19.5, align="center", tail_x_in=6.15)}
       {speech_bubble("To keep things simple,\nI stuck to the essentials.", "agent", x_in=10.40, y_in=3.05, max_w_in=4.15, tail="down-center", font_pt=19.5, align="center", tail_x_in=12.25)}
       {page_folios(14, 15)}
     </div>"""
@@ -344,7 +344,7 @@ def spread_09() -> str:
     <div class="spread-canvas">
       <img class="bg-img" src="{img_uri('v3_s09_bust_back.jpg')}"/>
       {entry_folio("04")}
-      {speech_bubble("How’s the restoration?", "human", x_in=4.68, y_in=3.20, max_w_in=3.55, tail="down-center", font_pt=19.5, tail_x_in=6.15)}
+      {speech_bubble("You restored it\nwithout a reference?", "human", x_in=4.72, y_in=2.90, max_w_in=3.35, tail="down-center", font_pt=19.5, align="center", tail_x_in=6.15)}
       {speech_bubble("Polished and sealed.", "agent", x_in=10.25, y_in=2.25, max_w_in=3.45, tail="none", font_pt=19.5)}
       {speech_bubble("I filled in a few gaps…", "agent", x_in=10.25, y_in=3.45, max_w_in=3.85, tail="down-left", font_pt=19.5, tail_x_in=11.55)}
       {page_folios(18, 19)}
