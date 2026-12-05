@@ -230,18 +230,18 @@
       </div>
     </section>
 
-    <!-- Buy from the Author (Disabled / Out of Stock) -->
+    <!-- Buy from the Author -->
     <section id="buy" class="section section-alt buy-section" aria-label="Buy hardcover from the author">
       <div class="container">
         <div class="section-header">
           <p class="eyebrow eyebrow-ink">BUY FROM THE AUTHOR</p>
           <h2 class="section-title">Order a hardcover copy directly</h2>
           <p class="section-sub">
-            Small-batch <code>8.5"&nbsp;&times;&nbsp;8.5"</code> Hardcover Casewrap editions fulfilled directly by the author and shipped in rigid stay-flat mailers. Currently out of stock&mdash;direct orders opening soon.
+            Small-batch <code>8.5"&nbsp;&times;&nbsp;8.5"</code> Hardcover Casewrap editions fulfilled directly by the author and shipped in rigid stay-flat mailers. <span data-buy-status-copy>Currently out of stock&mdash;direct orders opening soon.</span>
           </p>
         </div>
 
-        <article class="buy-card-single">
+        <article class="buy-card-single" data-sku="polite-confessions">
           <div class="buy-cover-stage" aria-hidden="true">
             <div class="buy-cover-book">
               <img src="assets/book/spreads/s00.webp" alt="" loading="lazy" width="180" height="180">
@@ -252,13 +252,13 @@
           <div class="buy-card-content">
             <div class="buy-status-row">
               <span class="buy-status-pill">Out of Stock</span>
-              <span class="buy-status-note">Direct orders opening soon</span>
+              <span class="buy-status-note" data-buy-status-note>Direct orders opening soon</span>
             </div>
 
             <h3>Polite Confessions: <em>A human guide to AI folly</em></h3>
             <p class="buy-specs">30 pages &middot; 8.5"&nbsp;&times;&nbsp;8.5" Hardcover Casewrap &middot; 80# Coated White Premium Color</p>
             <p class="buy-desc">
-              Fourteen coffee-table spreads on the polite failure modes of modern AI, bound in a matte hardcover casewrap. Need a copy sooner? You can print an identical hardcover directly via the <a class="inline-link" href="#download">free Lulu Print Kit above</a>.
+              Fourteen coffee-table spreads on the polite failure modes of modern AI, bound in a matte hardcover casewrap. <span data-buy-lulu-lead>Need a copy sooner?</span> You can print an identical hardcover directly via the <a class="inline-link" href="#download">free Lulu Print Kit above</a>.
             </p>
 
             <div class="buy-card-foot">
@@ -266,7 +266,7 @@
                 <span class="buy-price">$28</span>
                 <span class="buy-ship">+ $6 flat U.S. shipping (USPS Media Mail)</span>
               </div>
-              <button type="button" class="btn btn-disabled buy-cta" disabled aria-disabled="true">
+              <button type="button" class="btn btn-disabled buy-cta" data-buy-cta disabled aria-disabled="true">
                 Out of Stock
               </button>
             </div>
@@ -320,5 +320,6 @@
   </footer>
 
   <script src="reader.js" defer></script>
+  <script src="shop.js" defer></script>
 </body>
 </html>
