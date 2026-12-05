@@ -4,7 +4,7 @@
 const SHOP_CATALOG = {
   "polite-confessions": {
     inStock: false,
-    paymentLink: "",
+    paymentLink: "https://buy.stripe.com/28EeVe5Zw9Ka94M7l6bV603",
     cta: "Buy Hardcover — $28",
   },
 };
