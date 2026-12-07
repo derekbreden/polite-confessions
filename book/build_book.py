@@ -31,12 +31,10 @@ from harness_press import (
     build_reader_html,
     compile_pdf,
     font_face_css,
-    preflight_pdf,
     speech_bubble as _press_speech_bubble,
     spread_css_base,
     uri,
 )
-from harness_press.preflight import format_preflight_summary
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 PREP = os.path.join(ROOT, "illustrations", "prepared")
@@ -675,14 +673,6 @@ def main() -> None:
         print(f"Building {os.path.basename(out_path)} ({mode})...")
         size = compile_pdf(html_doc, out_path, base_url=ROOT)
         print(f"  -> {out_path} ({size / (1024 * 1024):.2f} MB)")
-
-    for report in (
-        preflight_pdf(LULU_PDF, spec=SPEC, allow_margin_in=0.30),
-        preflight_pdf(COVER_PDF, spec=SPEC),
-    ):
-        print(format_preflight_summary(report))
-        if not report.ok:
-            raise SystemExit(1)
 
 
 if __name__ == "__main__":

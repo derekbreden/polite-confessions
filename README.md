@@ -33,7 +33,7 @@ Closed by **“Let me know if you need anything else.”** (Closing Spread, pp. 
 
 ## Rebuilding Locally
 
-Requires `press-python` (shared `harness_press` environment with WeasyPrint, Pillow, and `poppler`):
+The builders import `harness_press` from [derekbreden/harness](https://github.com/derekbreden/harness) (`craft/print-press`); its `install.sh` puts `press-python` and `craft-press` on `PATH`. They need Homebrew Python 3 with WeasyPrint, Pillow, and pdfplumber, plus Poppler:
 
 ```bash
 # 1. Normalize archival cream paper (#FAF6EE) & compose full-bleed canvases
@@ -45,5 +45,7 @@ press-python book/build_book.py
 # 3. Export Retina WebP spreads, single pages, thumbnails, and og-card.jpg
 press-python scripts/build_web_assets.py
 ```
+
+Check a print PDF on demand with `craft-press preflight docs/downloads/<file>.pdf --spec lulu-8.5x8.5-cw-30`. Against the default thresholds the committed interior reports 26 page folios 0.315" from the bottom trim and 6 entry numbers 0.486" from the top (both inside the 0.50" safety margin), and all 28 plates at 200 PPI.
 
 All fonts in `book/fonts/` (`Literata`, `IBM Plex Sans`, `Lexend`) are open-licensed under SIL OFL 1.1.
