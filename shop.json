@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "output": "docs/shop.js",
+  "runtime": {
+    "ctaClass": "btn btn-primary buy-cta",
+    "statusPill": "In Stock",
+    "statusCopy": "In stock now—orders ship within 3–5 business days via tracked USPS Media Mail.",
+    "statusNote": "Ships in 3–5 business days",
+    "luluLead": "Prefer to print your own?"
+  },
+  "economics": {
+    "stripe_pct": 0.029,
+    "stripe_fixed": 0.30,
+    "min_margin_pct": 20.0
+  },
+  "skus": {
+    "polite-confessions": {
+      "title": "Polite Confessions: A human guide to AI folly (30pp 8.5x8.5 Hardcover Casewrap)",
+      "in_stock": false,
+      "payment_link": "https://buy.stripe.com/28EeVe5Zw9Ka94M7l6bV603",
+      "cta": "Buy Hardcover — $28",
+      "retail_price": 28.00,
+      "customer_ship": 6.00,
+      "costs": {
+        "print_cost": 10.50,
+        "inbound_ship": 1.50,
+        "packaging": 1.50,
+        "outbound_ship": 4.63
+      }
+    }
+  }
+}

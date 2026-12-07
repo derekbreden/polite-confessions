@@ -33,17 +33,17 @@ Closed by **“Let me know if you need anything else.”** (Closing Spread, pp. 
 
 ## Rebuilding Locally
 
-Requires Python 3 with WeasyPrint, Pillow, and `poppler` (`pdftoppm`):
+Requires `press-python` (shared `harness_press` environment with WeasyPrint, Pillow, and `poppler`):
 
 ```bash
 # 1. Normalize archival cream paper (#FAF6EE) & compose full-bleed canvases
-/opt/homebrew/bin/python3 scripts/prep_v2_plates.py
+press-python scripts/prep_v2_plates.py
 
-# 2. Compile Reader Spreads, 32-page Lulu Interior, and Cover PDFs
-/opt/homebrew/bin/python3 book/build_book.py
+# 2. Compile Reader Spreads (18pp / 14 spreads), 30-page Lulu Interior, and 1-page Casewrap Cover PDFs
+press-python book/build_book.py
 
 # 3. Export Retina WebP spreads, single pages, thumbnails, and og-card.jpg
-/opt/homebrew/bin/python3 scripts/build_web_assets.py
+press-python scripts/build_web_assets.py
 ```
 
 All fonts in `book/fonts/` (`Literata`, `IBM Plex Sans`, `Lexend`) are open-licensed under SIL OFL 1.1.

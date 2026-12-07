@@ -7,23 +7,36 @@ Build the complete v2 ultra-minimalist illustrated coffee-table book:
 Compiles from a single canonical spread layout into three print & screen deliverables
 inside docs/downloads/:
 
-  1. Polite_Confessions_Reader_Spreads.pdf  — 19 pages: 8.5"x8.5" Cover, p.1 Half-Title,
-                                              15 facing 17.0"x8.5" panoramic spreads
-                                              (subtle center spine shadow), p.32 Colophon,
+  1. Polite_Confessions_Reader_Spreads.pdf  — 18 pages: 8.5"x8.5" Cover, p.1 Half-Title,
+                                              14 facing 17.0"x8.5" panoramic spreads
+                                              (subtle center spine shadow), p.30 Colophon,
                                               and 8.5"x8.5" Back Cover.
-  2. Polite_Confessions_Lulu_Interior.pdf   — 32 single pages @ 8.75"x8.75" (0.125" full
+  2. Polite_Confessions_Lulu_Interior.pdf   — 30 single pages @ 8.75"x8.75" (0.125" full
                                               bleed all 4 sides, zero crop marks, Lulu POD).
-  3. Polite_Confessions_Cover.pdf           — 2 single pages @ 8.75"x8.75" full-bleed
-                                              Front & Back Cover (with Lulu bottom-right
-                                              barcode safe box preserved on Back Cover).
+  3. Polite_Confessions_Cover.pdf           — 1-page 19.00"x10.25" Lulu Press Hardcover
+                                              Casewrap full-wrap cover (0.625" wrap, 0.25"
+                                              spine, barcode safe zone clear on Back Cover).
 
 Usage:
-    /opt/homebrew/bin/python3 book/build_book.py
+    press-python book/build_book.py
 """
 import html as html_lib
 import os
-import re
-from weasyprint import HTML
+
+from harness_press import (
+    LULU_85X85_CW_30,
+    SPINE_SHADOW_WIDE,
+    build_casewrap_cover_html,
+    build_lulu_interior_html,
+    build_reader_html,
+    compile_pdf,
+    font_face_css,
+    preflight_pdf,
+    speech_bubble as _press_speech_bubble,
+    spread_css_base,
+    uri,
+)
+from harness_press.preflight import format_preflight_summary
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 PREP = os.path.join(ROOT, "illustrations", "prepared")
@@ -31,30 +44,14 @@ FONTS = os.path.join(ROOT, "fonts")
 OUT_DIR = os.path.normpath(os.path.join(ROOT, "..", "docs", "downloads"))
 os.makedirs(OUT_DIR, exist_ok=True)
 
+SPEC = LULU_85X85_CW_30
 READER_PDF = os.path.join(OUT_DIR, "Polite_Confessions_Reader_Spreads.pdf")
 LULU_PDF = os.path.join(OUT_DIR, "Polite_Confessions_Lulu_Interior.pdf")
 COVER_PDF = os.path.join(OUT_DIR, "Polite_Confessions_Cover.pdf")
 
 
-def uri(folder: str, filename: str) -> str:
-    p = os.path.join(folder, filename)
-    if not os.path.exists(p):
-        raise FileNotFoundError(f"Missing asset: {p}")
-    return f"file://{p}"
-
-
 def img_uri(filename: str) -> str:
     return uri(PREP, filename)
-
-
-def font_uri(filename: str) -> str:
-    return uri(FONTS, filename)
-
-
-def style_text(text: str) -> str:
-    escaped = html_lib.escape(text)
-    escaped = re.sub(r"\*([^*]+)\*", r"<em>\1</em>", escaped)
-    return escaped
 
 
 def speech_bubble(
@@ -69,53 +66,20 @@ def speech_bubble(
     bold: bool = False,
     tail_x_in: float | None = None,
 ) -> str:
-    """
-    Crisp vector-tailed speech bubble color-keyed subtly by speaker:
-      - human: warm terracotta border (#B85233)
-      - agent: slate-blue border (#2F5D8C)
-    Coordinates (x_in, y_in) are in the canonical 17.25"x8.75" full-bleed spread
-    (trim starts at x=0.125", y=0.125"; spine sits at x=8.625").
-    Tail polygon overlaps 2px into bubble interior so zero hairline seam appears.
-    If tail_x_in is provided, centers the downward tail tip precisely at that spread X.
-    """
-    border_col = "#B85233" if speaker == "human" else "#2F5D8C"
-    fill_col = "#FDFBF7"
-    weight_cls = " b-bold" if bold else ""
-
-    tail_svg = ""
-    if tail_x_in is not None:
-        rel_in = tail_x_in - x_in - 0.146  # 14px / 96 = half of 28px viewBox width
-        tail_svg = f"""
-        <svg class="b-tail" style="left:{rel_in:.3f}in;" width="28" height="22" viewBox="0 0 28 22">
-          <path d="M 5,0 L 14,20 L 23,0 Z" fill="{fill_col}"/>
-          <path d="M 5,2 L 14,20 L 23,2" fill="none" stroke="{border_col}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
-        </svg>"""
-    elif tail == "down-left":
-        tail_svg = f"""
-        <svg class="b-tail b-tail-dl" width="28" height="22" viewBox="0 0 28 22">
-          <path d="M 6,0 L 2,20 L 22,0 Z" fill="{fill_col}"/>
-          <path d="M 6,2 L 2,20 L 22,2" fill="none" stroke="{border_col}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
-        </svg>"""
-    elif tail == "down-right":
-        tail_svg = f"""
-        <svg class="b-tail b-tail-dr" width="28" height="22" viewBox="0 0 28 22">
-          <path d="M 6,0 L 26,20 L 22,0 Z" fill="{fill_col}"/>
-          <path d="M 6,2 L 26,20 L 22,2" fill="none" stroke="{border_col}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
-        </svg>"""
-    elif tail == "down-center":
-        tail_svg = f"""
-        <svg class="b-tail b-tail-dc" width="28" height="22" viewBox="0 0 28 22">
-          <path d="M 5,0 L 14,20 L 23,0 Z" fill="{fill_col}"/>
-          <path d="M 5,2 L 14,20 L 23,2" fill="none" stroke="{border_col}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
-        </svg>"""
-
-    body_html = style_text(text)
-    return f"""
-    <div class="bubble bubble-{speaker}{weight_cls}" style="left:{x_in:.3f}in; top:{y_in:.3f}in; max-width:{max_w_in:.3f}in;
-         background:{fill_col}; border-color:{border_col}; font-size:{font_pt:.1f}pt; text-align:{align};">
-      <div class="b-text">{body_html}</div>
-      {tail_svg}
-    </div>"""
+    """Polite Confessions speech bubble positioned in canonical 17.25"x8.75" spread inches."""
+    return _press_speech_bubble(
+        text,
+        speaker,
+        x_in,
+        y_in,
+        max_w_in=max_w_in,
+        tail=tail,
+        font_pt=font_pt,
+        align=align,
+        bold=bold,
+        tail_x_in=tail_x_in,
+        tail_style="tall",
+    )
 
 
 def bowtie_svg(width_px: int = 48) -> str:
@@ -233,7 +197,7 @@ def page_30_colophon_inner() -> str:
 
 
 # ---------------------------------------------------------------------------
-# 15 Panoramic Facing Spreads (17.25"x8.75" canonical full bleed; spine x=8.625")
+# 14 Panoramic Facing Spreads (17.25"x8.75" canonical full bleed; spine x=8.625")
 # ---------------------------------------------------------------------------
 
 def spread_01() -> str:
@@ -416,161 +380,22 @@ ALL_SPREADS = [
 # Master CSS
 # ---------------------------------------------------------------------------
 
-def base_css(mode: str) -> str:
-    if mode == "reader":
-        page_rules = """
-        @page single { size: 8.5in 8.5in; margin: 0; }
-        @page spread { size: 17in 8.5in; margin: 0; }
-        """
-    elif mode == "cover":
-        page_rules = """
-        @page coverwrap { size: 19in 10.25in; margin: 0; }
-        """
-    else:
-        page_rules = """
-        @page single { size: 8.75in 8.75in; margin: 0; }
-        """
-
+def shared_css() -> str:
+    fonts_css = "".join([
+        font_face_css("Literata", os.path.join(FONTS, "Literata.ttf"), weight="400 800", style="normal"),
+        font_face_css("Literata", os.path.join(FONTS, "Literata-Italic.ttf"), weight="400 700", style="italic"),
+        font_face_css("PlexSans", os.path.join(FONTS, "Plex-Regular.ttf"), weight="400", style="normal"),
+        font_face_css("PlexSans", os.path.join(FONTS, "Plex-Semibold.ttf"), weight="600", style="normal"),
+        font_face_css("Lexend", os.path.join(FONTS, "Lexend.ttf"), weight="300 700", style="normal"),
+    ])
     return f"""
-    @font-face {{
-      font-family: 'Literata';
-      src: url('{font_uri('Literata.ttf')}') format('truetype');
-      font-weight: 400 800; font-style: normal;
-    }}
-    @font-face {{
-      font-family: 'Literata';
-      src: url('{font_uri('Literata-Italic.ttf')}') format('truetype');
-      font-weight: 400 700; font-style: italic;
-    }}
-    @font-face {{
-      font-family: 'PlexSans';
-      src: url('{font_uri('Plex-Regular.ttf')}') format('truetype');
-      font-weight: 400; font-style: normal;
-    }}
-    @font-face {{
-      font-family: 'PlexSans';
-      src: url('{font_uri('Plex-Semibold.ttf')}') format('truetype');
-      font-weight: 600; font-style: normal;
-    }}
-    @font-face {{
-      font-family: 'Lexend';
-      src: url('{font_uri('Lexend.ttf')}') format('truetype');
-      font-weight: 300 700; font-style: normal;
-    }}
-
-    {page_rules}
-
-    * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+{fonts_css}
+{spread_css_base(SPEC)}
     html, body {{
-      background: #FAF6EE;
-      color: #141413;
       -webkit-font-smoothing: antialiased;
     }}
-
-    /* Lulu Press Official 8.5"x8.5" 32-page Hardcover Casewrap (19.00" x 10.25") */
-    .lulu-casewrap {{
-      page: coverwrap;
-      width: 19.0in; height: 10.25in;
-      position: relative; overflow: hidden;
+    .single-canvas, .spread-canvas {{
       background: #FAF6EE;
-    }}
-    .cw-back {{
-      position: absolute;
-      left: 0.625in; top: 0.75in;
-      width: 8.75in; height: 8.75in;
-    }}
-    .cw-front {{
-      position: absolute;
-      left: 9.625in; top: 0.75in;
-      width: 8.75in; height: 8.75in;
-    }}
-
-    /* Viewport containers */
-    .reader-single {{
-      page: single;
-      width: 8.5in; height: 8.5in;
-      position: relative; overflow: hidden;
-      background: #FAF6EE;
-      break-after: page;
-    }}
-    .reader-single > .single-canvas {{
-      position: absolute;
-      left: -0.125in; top: -0.125in;
-    }}
-
-    .reader-spread {{
-      page: spread;
-      width: 17.0in; height: 8.5in;
-      position: relative; overflow: hidden;
-      background: #FAF6EE;
-      break-after: page;
-    }}
-    .reader-spread > .spread-canvas {{
-      position: absolute;
-      left: -0.125in; top: -0.125in;
-    }}
-    /* Subtle physical spine crease hint for screen Reader PDF */
-    .reader-spread::after {{
-      content: "";
-      position: absolute;
-      left: 8.26in; top: 0;
-      width: 0.48in; height: 8.5in;
-      background: linear-gradient(to right,
-        rgba(35,34,32,0) 0%,
-        rgba(35,34,32,0.035) 38%,
-        rgba(35,34,32,0.085) 50%,
-        rgba(35,34,32,0.035) 62%,
-        rgba(35,34,32,0) 100%);
-      pointer-events: none;
-      z-index: 90;
-    }}
-
-    /* Lulu single 8.75"x8.75" full-bleed page */
-    .lulu-page {{
-      page: single;
-      width: 8.75in; height: 8.75in;
-      position: relative; overflow: hidden;
-      background: #FAF6EE;
-      break-after: page;
-    }}
-    .lulu-page:last-child, .reader-single:last-child, .reader-spread:last-child {{
-      break-after: auto;
-    }}
-    .lulu-left > .spread-canvas {{
-      position: absolute; left: 0; top: 0;
-    }}
-    .lulu-right > .spread-canvas {{
-      position: absolute; left: -8.50in; top: 0;
-    }}
-
-    /* Canonical full-bleed canvases */
-    .single-canvas {{
-      width: 8.75in; height: 8.75in;
-      position: relative; overflow: hidden;
-      background: #FAF6EE;
-    }}
-    .spread-canvas {{
-      width: 17.25in; height: 8.75in;
-      position: relative; overflow: hidden;
-      background: #FAF6EE;
-    }}
-
-    .bg-img {{
-      position: absolute; inset: 0;
-      width: 100%; height: 100%;
-      display: block;
-    }}
-
-    /* Half-page containers for Spread 1 & Split Spread 10 */
-    .half-left {{
-      position: absolute; left: 0; top: 0;
-      width: 8.625in; height: 8.75in;
-      overflow: hidden;
-    }}
-    .half-right {{
-      position: absolute; left: 8.625in; top: 0;
-      width: 8.625in; height: 8.75in;
-      overflow: hidden;
     }}
     .spread-split .half-left .bg-img,
     .spread-split .half-right .bg-img,
@@ -653,7 +478,7 @@ def base_css(mode: str) -> str:
       text-align: center;
     }}
 
-    /* ---------------- Half-Title (p. 1) & Colophon (p. 32) ---------------- */
+    /* ---------------- Half-Title (p. 1) & Colophon (p. 30) ---------------- */
     .ht-block {{
       position: absolute;
       left: 0.8in; right: 0.8in; top: 3.45in;
@@ -799,57 +624,65 @@ def base_css(mode: str) -> str:
     """
 
 
-def build_html(mode: str) -> str:
-    blocks = []
-    if mode == "reader":
-        blocks.append(f'<section class="reader-single">{front_cover_inner()}</section>')
-        blocks.append(f'<section class="reader-single">{page_1_half_title_inner()}</section>')
-        for fn in ALL_SPREADS:
-            blocks.append(f'<section class="reader-spread">{fn()}</section>')
-        blocks.append(f'<section class="reader-single">{page_30_colophon_inner()}</section>')
-        blocks.append(f'<section class="reader-single">{back_cover_inner()}</section>')
-    elif mode == "lulu":
-        # Strictly 30 single pages @ 8.75"x8.75" full bleed
-        blocks.append(f'<section class="lulu-page">{page_1_half_title_inner()}</section>')
-        for fn in ALL_SPREADS:
-            sp = fn()
-            blocks.append(f'<section class="lulu-page lulu-left">{sp}</section>')
-            blocks.append(f'<section class="lulu-page lulu-right">{sp}</section>')
-        blocks.append(f'<section class="lulu-page">{page_30_colophon_inner()}</section>')
-    elif mode == "cover":
-        # Official Lulu 8.5"x8.5" 32-page Hardcover Casewrap (19.00" x 10.25", 0.625" wrap, 0.25" spine)
-        blocks.append(
-            f'<section class="lulu-casewrap">'
-            f'<div class="cw-back">{back_cover_inner()}</div>'
-            f'<div class="cw-front">{front_cover_inner()}</div>'
-            f'</section>'
-        )
-    else:
-        raise ValueError(mode)
+def main() -> None:
+    css = shared_css()
+    spreads = [fn() for fn in ALL_SPREADS]
+    title = "Polite Confessions — A human guide to AI folly"
 
-    return f"""<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="utf-8"/>
-  <title>Polite Confessions — A human guide to AI folly</title>
-  <style>{base_css(mode)}</style>
-</head>
-<body>
-  {"".join(blocks)}
-</body>
-</html>"""
+    deliverables = [
+        (
+            "reader",
+            READER_PDF,
+            build_reader_html(
+                front_cover_inner(),
+                page_1_half_title_inner(),
+                spreads,
+                page_30_colophon_inner(),
+                back_cover_inner(),
+                title=title,
+                shared_css=css,
+                spec=SPEC,
+                spine_shadow_css=SPINE_SHADOW_WIDE,
+            ),
+        ),
+        (
+            "lulu",
+            LULU_PDF,
+            build_lulu_interior_html(
+                page_1_half_title_inner(),
+                spreads,
+                page_30_colophon_inner(),
+                title=title,
+                shared_css=css,
+                spec=SPEC,
+            ),
+        ),
+        (
+            "cover",
+            COVER_PDF,
+            build_casewrap_cover_html(
+                back_cover_inner(),
+                front_cover_inner(),
+                title=title,
+                shared_css=css,
+                spec=SPEC,
+                background="#FAF6EE",
+            ),
+        ),
+    ]
 
-
-def main():
-    for mode, out_path in [
-        ("reader", READER_PDF),
-        ("lulu", LULU_PDF),
-        ("cover", COVER_PDF),
-    ]:
+    for mode, out_path, html_doc in deliverables:
         print(f"Building {os.path.basename(out_path)} ({mode})...")
-        HTML(string=build_html(mode), base_url=ROOT).write_pdf(out_path)
-        mb = os.path.getsize(out_path) / (1024 * 1024)
-        print(f"  -> {out_path} ({mb:.2f} MB)")
+        size = compile_pdf(html_doc, out_path, base_url=ROOT)
+        print(f"  -> {out_path} ({size / (1024 * 1024):.2f} MB)")
+
+    for report in (
+        preflight_pdf(LULU_PDF, spec=SPEC, allow_margin_in=0.30),
+        preflight_pdf(COVER_PDF, spec=SPEC),
+    ):
+        print(format_preflight_summary(report))
+        if not report.ok:
+            raise SystemExit(1)
 
 
 if __name__ == "__main__":

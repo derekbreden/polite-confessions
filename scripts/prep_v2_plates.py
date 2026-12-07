@@ -9,79 +9,25 @@ Prepare all Polite Confessions v3 minimalist plates for print & web:
   - Compose 1:1 plates onto exact 1750x1750 px (8.75"x8.75" @ 200 DPI) canvases.
 """
 import os
-from PIL import Image, ImageDraw
+from PIL import Image
+
+from harness_press import (
+    CREAM_RGB as CREAM,
+    erase_box,
+    extend_bleed_edges,
+    extend_ground_line,
+    find_ground_y,
+    normalize_paper,
+    sample_ground_band,
+)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC_DIR = os.path.join(ROOT, "book", "illustrations")
 OUT_DIR = os.path.join(SRC_DIR, "prepared")
 os.makedirs(OUT_DIR, exist_ok=True)
 
-CREAM = (250, 246, 238)
-INK = (35, 34, 32)
 SPREAD_W, SPREAD_H = 3450, 1750
 SQUARE_S = 1750
-
-
-def normalize_paper(im: Image.Image, sample_pt=(20, 20), lo=15, hi=30) -> Image.Image:
-    """Snap near-paper pixels smoothly to exact #FAF6EE without touching ink or fills."""
-    im = im.convert("RGB")
-    w, h = im.size
-    px = im.load()
-    rs, gs, bs = [], [], []
-    sx, sy = sample_pt
-    for dy in range(-2, 3):
-        for dx in range(-2, 3):
-            r, g, b = px[max(0, min(w - 1, sx + dx)), max(0, min(h - 1, sy + dy))]
-            rs.append(r); gs.append(g); bs.append(b)
-    rs.sort(); gs.sort(); bs.sort()
-    br, bg, bb = rs[12], gs[12], bs[12]
-    tr, tg, tb = CREAM
-
-    out = im.copy()
-    opx = out.load()
-    span = float(hi - lo)
-    for y in range(h):
-        for x in range(w):
-            r, g, b = px[x, y]
-            d = max(abs(r - br), abs(g - bg), abs(b - bb))
-            if d <= lo:
-                opx[x, y] = (tr, tg, tb)
-            elif d < hi:
-                t = (d - lo) / span
-                opx[x, y] = (
-                    int(round(tr * (1.0 - t) + r * t)),
-                    int(round(tg * (1.0 - t) + g * t)),
-                    int(round(tb * (1.0 - t) + b * t)),
-                )
-    return out
-
-
-def find_ground_y(im: Image.Image) -> int:
-    w, h = im.size
-    px = im.load()
-    best_y, best_c = int(h * 0.9), -1
-    for y in range(int(h * 0.65), h):
-        c = sum(1 for x in range(0, w, 3) if (px[x, y][0] + px[x, y][1] + px[x, y][2]) < 360)
-        if c > best_c:
-            best_c, best_y = c, y
-    return best_y
-
-
-def sample_ground_band(im: Image.Image, gy: int, sample_x: int, half_h: int = 5) -> Image.Image:
-    return im.crop((sample_x, gy - half_h, sample_x + 1, gy + half_h + 1))
-
-
-def extend_ground_line(canvas: Image.Image, gy: int, strip: Image.Image, x0: int, x1: int, half_h: int = 5):
-    if x1 <= x0:
-        return
-    tiled = strip.resize((x1 - x0, strip.height), Image.Resampling.NEAREST)
-    canvas.paste(tiled, (x0, gy - half_h))
-
-
-def erase_box(im: Image.Image, box: tuple[int, int, int, int], fill=CREAM) -> Image.Image:
-    out = im.copy()
-    ImageDraw.Draw(out).rectangle(box, fill=fill)
-    return out
 
 
 def fix_s10_human_pupils(im: Image.Image) -> Image.Image:
@@ -215,9 +161,7 @@ def prep_top_bleed_ropes(name: str, target_ground_y: int = 1530, scale_h: int = 
     canvas.paste(resized, (ox, oy))
 
     # Extend vertical ropes cleanly to top bleed edge y=0
-    if oy > 0:
-        top_band = resized.crop((0, 4, nw, 8))
-        canvas.paste(top_band.resize((nw, oy + 5), Image.Resampling.NEAREST), (ox, 0))
+    extend_bleed_edges(canvas, resized, ox, oy, top=True, inset_px=4, band_px=4)
 
     final_gy = oy + gy_scaled
     strip_l = sample_ground_band(resized, gy_scaled, 12, half_h=10)
@@ -237,13 +181,7 @@ def prep_edge_bleed_bridge(name: str, shift_x: int = 0):
     canvas = Image.new("RGB", (SPREAD_W, SPREAD_H), CREAM)
     ox = (SPREAD_W - nw) // 2 + shift_x
     canvas.paste(resized, (ox, 0))
-    left_col = resized.crop((6, 0, 10, SPREAD_H))
-    right_col = resized.crop((nw - 10, 0, nw - 6, SPREAD_H))
-    if ox > 0:
-        canvas.paste(left_col.resize((ox + 6, SPREAD_H), Image.Resampling.NEAREST), (0, 0))
-    rem_r = SPREAD_W - (ox + nw)
-    if rem_r > 0:
-        canvas.paste(right_col.resize((rem_r + 6, SPREAD_H), Image.Resampling.NEAREST), (ox + nw - 6, 0))
+    extend_bleed_edges(canvas, resized, ox, 0, left=True, right=True, inset_px=6, band_px=4)
     canvas.save(os.path.join(OUT_DIR, name), quality=95, subsampling=0)
     print(f"Prepared {name} (edge-bleed bridge, shift_x={shift_x})")
 
